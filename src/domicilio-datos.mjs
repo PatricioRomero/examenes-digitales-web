@@ -1,19 +1,34 @@
-// Única fuente de precios y comunas para las cuatro páginas de atención a domicilio.
-// Reemplazar todos los datos de prueba y marcadores antes de publicar.
+// Única fuente de precios y comunas para las páginas de atención a domicilio.
+// Reemplazar los marcadores pendientes antes de publicar.
+const RX = ['Tórax', 'Extremidades', 'Cadera y pelvis', 'Columna', 'Cavum', 'Senos paranasales'];
+const ECO = [
+  'Abdominal y renal',
+  'Mamaria',
+  'Tiroides y partes blandas de cuello',
+  'Musculoesquelética',
+  'Doppler venoso de extremidades inferiores',
+  'Pelviana transabdominal',
+];
+
 export const DOMICILIO = {
   actualizado: '31-12-2026',
   actualizadoISO: '2026-12-31',
+  radiografias: RX,
+  ecografias: ECO,
   comunas: ['Lampa', 'Colina', 'Quilicura', 'Tiltil'].map((nombre) => ({
     nombre,
     dias: 'Lunes a domingo, de 9:00 a 18:00',
     recargo: 'Sin recargo',
   })),
   precios: [
-    { id: 'radiografia', nombre: 'Radiografía simple', precio: 90000, precioPrueba: null, detalle: '¿Incluye informe? [POR CONFIRMAR: qué incluye la radiografía]' },
-    { id: 'radiografia-adicional', nombre: 'Radiografía: informe doble o examen adicional', precioPrueba: null, detalle: '[POR CONFIRMAR: diferencias entre informe doble y examen adicional]' },
-    { id: 'ecografia', nombre: 'Ecografía general', precio: 90000, precioPrueba: null, detalle: '[POR CONFIRMAR: ecografías incluidas en este valor]' },
-    { id: 'ecografia-otros', nombre: 'Otros tipos de ecografía', precioPrueba: null, detalle: '[POR CONFIRMAR: otros tipos de ecografía disponibles a domicilio]' },
+    { id: 'radiografia', nombre: 'Radiografía con equipo portátil', precio: 90000, precioPrueba: null, detalle: RX.join(', ') },
+    { id: 'ecografia', nombre: 'Ecografía', precio: 90000, precioPrueba: null, detalle: ECO.join('; ') + '. Todas al mismo precio por examen.' },
     { id: 'medico', nombre: 'Consulta médica programada', precioPrueba: null, detalle: '[POR CONFIRMAR: qué incluye la consulta médica]' },
     { id: 'paquete', nombre: 'Paquete radiografía + ecografía', precio: 180000, precioPrueba: null, detalle: 'Radiografía y ecografía en una sola visita' },
+  ],
+  preparacionEco: [
+    ['Abdominal y renal', 'Ayuno de 4 horas como mínimo. No suspenda la metformina ni otros medicamentos habituales, salvo indicación de su médico.'],
+    ['Pelviana transabdominal y renal', 'Presentarse con la vejiga llena.'],
+    ['Mamaria; tiroides y partes blandas de cuello; musculoesquelética; Doppler venoso de extremidades inferiores', 'Sin preparación especial.'],
   ],
 };

@@ -1116,6 +1116,12 @@ function write(rel, content) {
 
 console.log('Generando páginas...');
 for (const p of pages) {
+  // Consulta médica pendiente: no se publica junto con las tres páginas de exámenes.
+  // Retirar esta excepción cuando se actualice y publique esa página.
+  if (p.out === 'medico-a-domicilio/index.html' && fs.existsSync(path.join(ROOT, p.out))) {
+    console.log('  = ' + p.out + ' (consulta médica pendiente, sin cambios)');
+    continue;
+  }
   let html = head(p.head) + header() + p.body + footer();
   if (p.domicilio) {
     html = html

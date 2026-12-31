@@ -63,11 +63,21 @@ export function crearPaginasDomicilio({ SITE, hero }) {
     const p = precio(id);
     return `<p><strong>${p.nombre}:</strong> ${p.precio != null ? precioFinal(p.precio) : p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
   };
-  const horarios = `<p>La cobertura inicial comprende las comunas de ${listaComunas}, en la Región Metropolitana. ${P('POR CONFIRMAR: comunas definitivas')}.</p>
+  const toma = 'Los exámenes los realiza un Tecnólogo Médico de Exámenes Digitales. Nuestro equipo viste uniforme burdeo.';
+  const informe = 'Los informes los redacta Patricio Romero, Tecnólogo Médico, y los firma el Dr. Carlos Blanco.';
+  const avisoOrden = 'Como no se exige orden médica, un Tecnólogo Médico revisa y justifica su solicitud antes de confirmar la visita.';
+  const proceso = ['como-solicitar', 'Cómo solicitar la atención', `<ol class="dom-steps">
+<li><h3>Escriba por WhatsApp</h3><p>Indíquenos el servicio que necesita y la comuna donde se realizará la atención.</p></li>
+<li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
+<li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
+</ol><p>${avisoOrden}</p><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p>`];
+  const listaRx = 'tórax, extremidades, cadera y pelvis, columna, cavum y senos paranasales';
+  const validar = `<mark class="dom-pendiente">Indicaciones por validar por Patricio</mark>`;
+  const horarios = `<p>Atendemos en las comunas de ${listaComunas}, en la Región Metropolitana.</p>
 <p>Horarios de atención a domicilio: lunes a domingo, de 9:00 a 18:00.</p>
 <p>En estas comunas no hay recargo por traslado. Consulte los días por comuna en ${A('#comunas', 'la tabla de precios y comunas')}. Si su comuna no aparece, consúltenos antes de agendar.</p>`;
   const minimos = `<p>Los mínimos publicados para los operativos institucionales no se aplican a pacientes individuales que solicitan atención a domicilio. ${P('POR CONFIRMAR: mínimos institucionales para pacientes a domicilio')}</p>`;
-  const resultados = `<p>Exámenes Digitales dispone de un sistema RIS-PACS y de un portal de pacientes para imágenes e informes. Para la atención a domicilio, los resultados se entregarán mediante ${P('POR CONFIRMAR: canal de entrega de resultados')}.</p>
+  const resultados = `<p>Las imágenes e informes se entregan en 24 horas mediante el RIS y el portal de pacientes de examenesdigitales.cl.</p>
 <p><a class="dom-btn dom-btn-dark" href="${PORTAL}">Ingresar al Portal Paciente</a></p>`;
 
   const defs = [
@@ -79,32 +89,30 @@ export function crearPaginasDomicilio({ SITE, hero }) {
       msg: 'Buenos días. Quisiera consultar por exámenes a domicilio en la comuna de…',
       lead: `Exámenes Digitales SpA realiza radiografías, ecografías y consultas médicas a domicilio en la Región Metropolitana, con cobertura inicial en ${listaComunas}. Es un servicio de imagenología y consulta médica para pacientes que necesitan o prefieren atenderse en su casa. Para solicitarlo, escríbanos por WhatsApp e indíquenos su comuna.`,
       sections: [
-        ['presentacion', 'Imagenología y consulta médica en su hogar', `<p>Exámenes Digitales SpA realiza radiografías, ecografías y consultas médicas a domicilio en la Región Metropolitana. Ofrecemos exámenes a domicilio en Lampa, exámenes a domicilio en Colina, exámenes a domicilio en Quilicura y exámenes a domicilio en Tiltil.</p><p>Inicio del servicio: ${P('POR CONFIRMAR: fecha exacta de lanzamiento')}.</p>`],
+        ['presentacion', 'Imagenología y consulta médica en su hogar', `<p>Exámenes Digitales SpA realiza radiografías, ecografías y consultas médicas a domicilio en la Región Metropolitana. Ofrecemos exámenes a domicilio en Lampa, exámenes a domicilio en Colina, exámenes a domicilio en Quilicura y exámenes a domicilio en Tiltil.</p><p>El servicio comienza en la segunda quincena de enero de 2027.</p>`],
         ['servicios', 'Servicios a domicilio', `<div class="dom-grid">
 <a class="dom-card" href="${RX}"><h3>Radiografía a domicilio</h3><p>Radiografía digital en su casa con equipo portátil.</p><span>Ver radiografía a domicilio →</span></a>
 <a class="dom-card" href="${ECO}"><h3>Ecografía a domicilio</h3><p>Ecografía o ecotomografía para pacientes que se atienden en su casa.</p><span>Ver ecografía a domicilio →</span></a>
 <a class="dom-card" href="${MED}"><h3>Consulta médica a domicilio</h3><p>Consulta médica programada en el domicilio del paciente.</p><span>Ver consulta médica a domicilio →</span></a>
-</div><p>Electrocardiograma a domicilio: ${P('POR CONFIRMAR: disponibilidad de electrocardiograma')}.</p>`],
+</div>`],
         ['pacientes', '¿A quién está dirigido?', `<p>La atención a domicilio está dirigida a adultos mayores, pacientes con movilidad reducida y pacientes que prefieren atenderse en casa.</p>${minimos}`],
         ['como-solicitar', 'Cómo solicitar la atención', `<ol class="dom-steps">
 <li><h3>Escriba por WhatsApp</h3><p>Indíquenos el servicio que necesita y la comuna donde se realizará la atención.</p></li>
 <li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
 <li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
-</ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p>`],
+</ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p><p>${avisoOrden}</p>`],
         ['precios', 'Precios', `<p>El paquete de radiografía y ecografía en una sola visita tiene un valor de ${precioFinal(precio('paquete').precio)}.</p>__TABLA__`],
         ['comunas', 'Comunas de atención, días y recargos', horarios],
-        ['resultados', 'Entrega de imágenes e informes', resultados],
-        ['instituciones', 'Residencias, ELEAM y derivación de pacientes', `<p>Las residencias, los establecimientos de larga estadía para adultos mayores (ELEAM), las empresas de hospitalización domiciliaria y los profesionales que derivan pacientes pueden consultarnos para coordinar la atención.</p>
-<p>Condiciones para instituciones y derivación: ${P('POR CONFIRMAR: condiciones y tarifas para residencias e instituciones')}.</p>
-<p>Si necesita coordinar un operativo de salud para su empresa o institución, revise nuestros ${A(OPS, 'operativos para empresas e instituciones')} y la página de ${A('/ecografia-en-terreno/', 'ecografía en terreno')}.</p>`],
+        ['resultados', 'Entrega de imágenes e informes', `<p>${toma}</p><p>${informe}</p>${resultados}`],
+        ['instituciones', 'Residencias e instituciones', `<p><strong>${A(OPS, '¿Residencia o institución? Cotice un convenio')}</strong></p>`],
       ],
       faqs: [
-        ['¿En qué comunas atienden?', `Atendemos en ${P('comunas confirmadas')}. La cobertura inicial prevista comprende ${listaComunas}. Si su comuna no aparece, consúltenos antes de agendar.`],
+        ['¿En qué comunas atienden?', `Atendemos en ${listaComunas}. Si su comuna no aparece, consúltenos antes de agendar.`],
         ['¿Cuánto cuesta la atención?', `Los valores están en la tabla de esta página. La radiografía simple cuesta <strong>$90.000</strong>, la ecografía general <strong>$90.000</strong> y el paquete de ambos exámenes en una sola visita <strong>$180.000</strong>. En Lampa, Colina, Quilicura y Tiltil no hay recargo por traslado.`],
         ['¿Se pueden realizar varios exámenes en una misma visita?', `Sí. Puede realizarse una radiografía y una ecografía en una misma visita. El paquete de ambos exámenes cuesta <strong>$180.000</strong>.`],
         ['¿Necesito una orden médica?', 'No. No se exige orden médica para radiografía ni para ecografía.'],
         ['¿Atienden por Fonasa o Isapre?', `La atención es únicamente particular. Entregamos una boleta para que el paciente solicite el reembolso a su Fonasa o Isapre. No utilizamos bonos.`],
-        ['¿Cómo recibo los resultados?', `Las imágenes e informes de radiografía y ecografía se entregan mediante ${P('canal confirmado')}, en un plazo de ${P('plazo confirmado')}.`],
+        ['¿Cómo recibo los resultados?', `Las imágenes e informes de radiografía y ecografía se entregan mediante el RIS y el portal de pacientes de examenesdigitales.cl, en un plazo de 24 horas.`],
       ],
     },
     {
@@ -115,19 +123,20 @@ export function crearPaginasDomicilio({ SITE, hero }) {
       msg: 'Buenos días. Quisiera consultar por radiografía a domicilio en la comuna de…',
       lead: `Exámenes Digitales realiza radiografías digitales a domicilio con equipo portátil en la Región Metropolitana, con cobertura inicial en ${listaComunas}. Para solicitar rayos X a domicilio, escriba por WhatsApp al +56 9 9918 7629 e indíquenos su comuna. También puede llamar al +56 9 3016 8791.`,
       sections: [
-        ['presentacion', 'Radiografía digital con equipo portátil', `<p>La radiografía a domicilio permite realizar un examen de rayos X en la casa del paciente mediante un equipo portátil. Las imágenes se obtienen de forma digital, lo que evita que el paciente deba trasladarse para realizarse el examen.</p><p>Equipo destinado a las visitas: ${P('POR CONFIRMAR: equipo de rayos X portátil')}.</p>`],
-        ['disponibles', 'Radiografías disponibles y pacientes postrados', `<p>Los rayos X disponibles a domicilio dependerán de la capacidad del equipo: ${P('POR CONFIRMAR: radiografías disponibles')}.</p><p>Atención a pacientes postrados: ${P('POR CONFIRMAR: condiciones para atender a pacientes postrados')}.</p>`],
-        ['precios', 'Precio de la radiografía a domicilio', `${precioRef('radiografia')}${precioRef('radiografia-adicional')}__TABLA__`],
+        ['presentacion', 'Radiografía digital con equipo portátil', `<p>La radiografía a domicilio permite realizar un examen de rayos X en la casa del paciente mediante un equipo portátil. Las imágenes se obtienen de forma digital, lo que evita que el paciente deba trasladarse para realizarse el examen.</p>`],
+        ['disponibles', 'Radiografías disponibles y pacientes postrados', `<p>Con equipo portátil realizamos radiografías a domicilio de ${listaRx}, a un precio de ${precioFinal(precio('radiografia').precio)} por examen.</p><p>Atendemos a pacientes postrados. Indíquenos su condición de movilidad al solicitar la hora.</p>`],
+        ['precios', 'Precio de la radiografía a domicilio', `${precioRef('radiografia')}__TABLA__`],
+        proceso,
         ['requisitos', 'Requisitos para la radiografía', `<p>No se exige orden médica para realizarse una radiografía.</p><p><strong>Aviso de seguridad:</strong> si existe posibilidad de embarazo, avísenos antes de realizarse la radiografía.</p>`],
         ['preparacion', 'Cómo prepararse y condiciones del domicilio', `<p>Preparación del paciente: ${P('POR CONFIRMAR: preparación para la radiografía')}.</p><p>Lo que necesita el profesional en el domicilio: ${P('POR CONFIRMAR: espacio, acceso y condiciones del domicilio')}.</p>`],
-        ['resultados', 'Quién realiza el examen y entrega del informe', `<p>Toma del examen: ${P('POR CONFIRMAR: profesional que realiza la radiografía')}.</p><p>Informe: ${P('POR CONFIRMAR: profesional que informa la radiografía')}. Plazo de entrega: ${P('POR CONFIRMAR: plazo del informe de radiografía')}.</p>${resultados}`],
+        ['resultados', 'Quién realiza el examen y entrega del informe', `<p>${toma}</p><p>${informe}</p>${resultados}`],
         ['comunas', 'Comunas y horarios', horarios + minimos],
       ],
       faqs: [
-        ['¿Qué radiografías realizan a domicilio?', `Realizamos ${P('lista confirmada')}. Indíquenos qué radiografía necesita para confirmar si el examen puede hacerse en su casa. No se exige orden médica.`],
-        ['¿Pueden atender a un paciente postrado?', `${P('Respuesta confirmada.')} Indíquenos su condición de movilidad al solicitar la hora.`],
+        ['¿Qué radiografías realizan a domicilio?', `Con equipo portátil realizamos radiografías de ${listaRx}. Indíquenos qué radiografía necesita para confirmar si el examen puede hacerse en su casa. No se exige orden médica.`],
+        ['¿Pueden atender a un paciente postrado?', `Sí, atendemos a pacientes postrados. Indíquenos su condición de movilidad al solicitar la hora.`],
         ['¿Necesita preparación?', P('Indicaciones confirmadas.')],
-        ['¿Cuándo recibo el informe?', `${P('Plazo confirmado')}, mediante ${P('canal confirmado')}.`],
+        ['¿Cuándo recibo el informe?', 'En 24 horas, mediante el RIS y el portal de pacientes de examenesdigitales.cl.'],
         ['¿El valor incluye el informe?', P('Detalle confirmado.')],
       ],
     },
@@ -139,20 +148,21 @@ export function crearPaginasDomicilio({ SITE, hero }) {
       msg: 'Buenos días. Quisiera consultar por ecografía a domicilio en la comuna de…',
       lead: `Exámenes Digitales realiza ecografías a domicilio con equipo portátil en la Región Metropolitana, con cobertura inicial en ${listaComunas}. La ecografía domiciliaria permite atender a pacientes en su casa. Para solicitar una hora, escriba por WhatsApp al +56 9 9918 7629 o llame al +56 9 3016 8791.`,
       sections: [
-        ['presentacion', 'Ecografía portátil en su domicilio', `<p>Llevamos un ecógrafo portátil hasta el domicilio para realizar la ecografía o ecotomografía. Equipo destinado a estas visitas: ${P('POR CONFIRMAR: ecógrafo para atención a domicilio')}.</p>`],
-        ['disponibles', 'Tipos de ecografía disponibles a domicilio', `<p>Ecografías que se realizan en casa: ${P('POR CONFIRMAR: lista de ecografías disponibles a domicilio')}.</p><p>Ecografía Doppler: ${P('POR CONFIRMAR: disponibilidad de Doppler a domicilio')}.</p><p>Antes de agendar, confírmenos el examen que necesita para verificar si puede realizarse en su domicilio.</p>`],
-        ['preparacion', 'Preparación según el tipo de ecografía', `<div class="dom-tabla-wrap"><table class="dom-tabla dom-prep"><caption>Preparación para ecografía a domicilio, pendiente de aprobación</caption><thead><tr><th scope="col">Tipo de examen</th><th scope="col">Preparación</th></tr></thead><tbody><tr><th scope="row">${P('POR CONFIRMAR: tipo de ecografía')}</th><td data-label="Preparación">${P('POR CONFIRMAR: preparación aprobada por Patricio')}</td></tr></tbody></table></div>`],
-        ['precios', 'Precios de ecografía a domicilio', `${precioRef('ecografia')}${precioRef('ecografia-otros')}__TABLA__`],
-        ['resultados', 'Profesional que realiza el examen y resultados', `<p>Quién realiza la ecografía: ${P('POR CONFIRMAR: profesional que realiza la ecografía')}.</p><p>Quién informa el examen: ${P('POR CONFIRMAR: profesional que informa la ecografía')}. Plazo: ${P('POR CONFIRMAR: plazo del informe de ecografía')}.</p>${resultados}`],
+        ['presentacion', 'Ecografía portátil en su domicilio', `<p>Llevamos un ecógrafo portátil hasta el domicilio para realizar la ecografía o ecotomografía.</p>`],
+        ['disponibles', 'Tipos de ecografía disponibles a domicilio', `<p>Realizamos las siguientes ecografías a domicilio, todas a ${precioFinal(precio('ecografia').precio)} por examen:</p><ul>${DOMICILIO.ecografias.map((e) => '<li>' + e + '</li>').join('')}</ul>`],
+        ['preparacion', 'Preparación según el tipo de ecografía', `<p>${validar}</p><div class="dom-tabla-wrap"><table class="dom-tabla dom-prep"><caption>Preparación para ecografía a domicilio</caption><thead><tr><th scope="col">Tipo de examen</th><th scope="col">Preparación</th></tr></thead><tbody>${DOMICILIO.preparacionEco.map(([e, prep]) => '<tr><th scope="row">' + e + '</th><td data-label="Preparación">' + prep + '</td></tr>').join('')}</tbody></table></div>`],
+        ['precios', 'Precios de ecografía a domicilio', `${precioRef('ecografia')}__TABLA__`],
+        proceso,
+        ['resultados', 'Profesional que realiza el examen y resultados', `<p>${toma}</p><p>${informe}</p>${resultados}`],
         ['comunas', 'Comunas y horarios', horarios + minimos],
         ['nota-instituciones', 'Atención para instituciones', `<p>Si necesita ecografías para una empresa o institución, puede organizar operativos en terreno. Encontrará la información institucional en nuestra página de ${A('/ecografia-en-terreno/', 'ecografía en terreno')}.</p>`],
       ],
       faqs: [
-        ['¿Qué ecografías realizan a domicilio?', P('Lista confirmada.')],
-        ['¿Debo ir en ayunas?', `Depende del examen. Le enviaremos las indicaciones de preparación al confirmar su hora. ${P('Ajustar a la tabla aprobada.')}`],
+        ['¿Qué ecografías realizan a domicilio?', `Realizamos estas ecografías a domicilio: ${DOMICILIO.ecografias.join('; ')}.`],
+        ['¿Debo ir en ayunas?', `Depende del examen. Para la ecografía abdominal y renal necesita un ayuno de 4 horas como mínimo; no suspenda la metformina ni otros medicamentos habituales, salvo indicación de su médico. Para la ecografía pelviana transabdominal y renal debe presentarse con la vejiga llena. Las demás ecografías no requieren preparación especial. ${validar}`],
         ['¿Necesito orden médica?', 'No. No se exige orden médica para realizarse una ecografía.'],
-        ['¿Quién realiza la ecografía?', P('Profesión y modalidad confirmadas.')],
-        ['¿Cuándo recibo el informe?', P('Plazo confirmado.')],
+        ['¿Quién realiza la ecografía?', toma + ' ' + informe],
+        ['¿Cuándo recibo el informe?', 'En 24 horas, mediante el RIS y el portal de pacientes de examenesdigitales.cl.'],
         ['¿Realizan ecografías para empresas o instituciones?', `Sí. Consulte nuestra página de ${A('/ecografia-en-terreno/', 'ecografía en terreno')}.`],
       ],
     },
