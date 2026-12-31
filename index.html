@@ -145,10 +145,11 @@
             </a>
 
             <!-- Nav Desktop -->
-            <nav class="hidden lg:flex items-center gap-6 font-semibold nav-text transition-colors text-sm">
+            <nav class="hidden lg:flex items-center gap-4 font-semibold nav-text transition-colors text-sm whitespace-nowrap">
                 <a href="/#nosotros" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Quiénes Somos</a>
                 <a href="/#servicios" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Servicios</a>
                 <a href="/mamografia-movil/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Mamografía Móvil</a>
+                <a href="/operativos-empresas-instituciones/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Operativos</a>
                 <a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Exámenes GES</a>
                 <a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Institucional</a>
                 <a href="/blog/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Blog</a>
@@ -166,6 +167,7 @@
             <a href="/#nosotros" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Quiénes Somos</a>
             <a href="/#servicios" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Servicios</a>
             <a href="/mamografia-movil/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Mamografía Móvil</a>
+            <a href="/operativos-empresas-instituciones/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Operativos</a>
             <a href="/examenes-ges/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Exámenes GES</a>
             <a href="/convenios-institucionales/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Institucional</a>
             <a href="/blog/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Blog</a>
@@ -408,9 +410,10 @@
                         </div>
 
                         <div class="mt-10 text-center">
-                            <button onclick="scrollToSection('contacto')" class="bg-[#163A5F] text-white font-bold py-3 px-8 rounded-full hover:bg-[#0c73ba] transition-colors w-full md:w-auto shadow-lg">
+                            <a href="/cotizar/" class="inline-block bg-[#163A5F] text-white font-bold py-3 px-8 rounded-full hover:bg-[#0c73ba] transition-colors w-full md:w-auto shadow-lg">
                                 Agendar Unidad Móvil
-                            </button>
+                            </a>
+                            <p class="mt-4 text-sm"><a href="/mamografia-movil/" class="text-[#0c73ba] font-bold hover:underline">Conozca el servicio de mamografía móvil y mamógrafo móvil</a></p>
                         </div>
                     </div>
                 </div>
@@ -492,6 +495,7 @@
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#4F8A6B]"></i> Alta capacidad diaria</li>
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#4F8A6B]"></i> Informes por radiólogo en línea</li>
                         </ul>
+                        <a href="/ecografia-en-terreno/" class="mt-6 inline-flex items-center gap-1 text-[#0c73ba] font-bold hover:underline">Ver ecografía en terreno <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </div>
                 </div>
 
@@ -523,6 +527,7 @@
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#0c73ba]"></i> Garantía de cumplimiento</li>
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#0c73ba]"></i> 10+ años en Mercado Público</li>
                         </ul>
+                        <a href="/examenes-ges/" class="mt-6 inline-flex items-center gap-1 text-[#0c73ba] font-bold hover:underline">Ver exámenes GES y licitaciones <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </div>
                 </div>
 
@@ -544,6 +549,7 @@
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#55c5e9]"></i> Convenio FONASA Nivel 2</li>
                             <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-[#55c5e9]"></i> Agendamiento vía sistema Web</li>
                         </ul>
+                        <a href="/convenios-institucionales/" class="mt-6 inline-flex items-center gap-1 text-[#0c73ba] font-bold hover:underline">Ver convenios para centros médicos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     </div>
                 </div>
 
@@ -568,6 +574,10 @@
                             <p class="text-sm text-blue-200 font-medium">
                                 Mínimo de <strong class="text-white">30 pacientes</strong> por jornada. Ferias masivas de salud requieren un mínimo de <strong class="text-white">100 personas</strong>.
                             </p>
+                        </div>
+                        <div class="mt-6 flex flex-col sm:flex-row gap-4">
+                            <a href="/operativos-empresas-instituciones/" class="inline-flex items-center justify-center gap-2 bg-[#55c5e9] text-[#0f2a4a] font-black px-6 py-3 rounded-xl hover:bg-white transition-all">Operativos de salud para empresas e instituciones <i data-lucide="arrow-right" class="w-5 h-5"></i></a>
+                            <a href="/cotizar/?tipo=Operativo%20de%20salud%20para%20empresa" class="inline-flex items-center justify-center gap-2 border-2 border-[#55c5e9] text-white font-bold px-6 py-3 rounded-xl hover:bg-[#55c5e9]/10 transition-colors">Cotizar operativo</a>
                         </div>
                     </div>
                 </div>
@@ -974,6 +984,7 @@
                     <h4 class="text-white font-black mb-6 uppercase text-sm tracking-widest">Servicios</h4>
                     <ul class="space-y-4 text-sm font-medium">
                         <li><a href="/mamografia-movil/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Mamografía Móvil</a></li>
+                        <li><a href="/operativos-empresas-instituciones/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Operativos para Empresas e Instituciones</a></li>
                         <li><a href="/ecografia-en-terreno/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía en Terreno</a></li>
                         <li><a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Cumplimiento GES</a></li>
                         <li><a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Convenios Institucionales</a></li>
@@ -1003,34 +1014,6 @@
             </div>
         </div>
     </footer>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
-
-    
-</body>
-</html>
 
     <script src="/js/main.js" defer></script>
 </body>

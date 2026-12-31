@@ -111,6 +111,7 @@ const NAV = [
   ['Quiénes Somos', '/#nosotros'],
   ['Servicios', '/#servicios'],
   ['Mamografía Móvil', '/mamografia-movil/'],
+  ['Operativos', '/operativos-empresas-instituciones/'],
   ['Exámenes GES', '/examenes-ges/'],
   ['Institucional', '/convenios-institucionales/'],
   ['Blog', '/blog/'],
@@ -136,7 +137,7 @@ function header() {
             </a>
 
             <!-- Nav Desktop -->
-            <nav class="hidden lg:flex items-center gap-6 font-semibold nav-text transition-colors text-sm">
+            <nav class="hidden lg:flex items-center gap-4 font-semibold nav-text transition-colors text-sm whitespace-nowrap">
 ${NAV.map(([t, h]) => `                <a href="${h}" class="hover:text-[#55c5e9] transition-colors nav-link-hover">${t}</a>`).join('\n')}
                 <a href="/#contacto" class="bg-gradient-to-r from-[#0c73ba] to-[#1E5F74] !text-white px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(12,115,186,0.5)] transition-all hover:-translate-y-1">Cotizar Proyecto</a>
             </nav>
@@ -186,6 +187,7 @@ function footer() {
                     <h4 class="text-white font-black mb-6 uppercase text-sm tracking-widest">Servicios</h4>
                     <ul class="space-y-4 text-sm font-medium">
                         <li><a href="/mamografia-movil/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Mamografía Móvil</a></li>
+                        <li><a href="/operativos-empresas-instituciones/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Operativos para Empresas e Instituciones</a></li>
                         <li><a href="/ecografia-en-terreno/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía en Terreno</a></li>
                         <li><a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Cumplimiento GES</a></li>
                         <li><a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Convenios Institucionales</a></li>
@@ -336,22 +338,22 @@ const pages = [];
   pages.push({
     out: `${path_}index.html`,
     head: {
-      title: 'Mamografía Móvil para Municipalidades y Empresas | Exámenes Digitales',
-      description: 'Unidad de mamografía móvil con tecnología digital de alta resolución para operativos en municipalidades, hospitales y empresas. Detección temprana del cáncer de mama en todo Chile.',
+      title: 'Mamografía Móvil y Mamógrafo Móvil en Chile | Exámenes Digitales',
+      description: 'Mamografía móvil con mamógrafo digital y clínica móvil de mamografía para operativos en municipalidades, CESFAM, hospitales y empresas en todo Chile.',
       canonical: `${SITE}${path_}`,
-      jsonld: ldServiceFaq('Mamografía Móvil', 'Operativos de mamografía móvil en terreno para instituciones públicas y privadas en Chile.', path_, faqs),
+      jsonld: ldServiceFaq('Mamografía Móvil y Mamógrafo Móvil', 'Operativos de mamografía móvil en terreno con clínica móvil y mamógrafo digital, para instituciones públicas y privadas en Chile.', path_, faqs),
     },
     body: hero({
       badge: 'Servicio destacado',
-      h1: 'Mamografía Móvil:<br/><span class="text-[#55c5e9]">más cerca que nunca.</span>',
-      lead: 'Llevamos la prevención del cáncer de mama a cada rincón de Chile. Eliminamos las barreras geográficas y de transporte, con un servicio cálido, empático y tecnología de estándar mundial.',
+      h1: 'Mamografía móvil y mamógrafo móvil<br/><span class="text-[#55c5e9]">para municipalidades, CESFAM y empresas</span>',
+      lead: 'Llevamos la prevención del cáncer de mama a cada rincón de Chile con nuestra clínica móvil de mamografía. Eliminamos las barreras geográficas y de transporte, con un servicio cálido, empático y tecnología de estándar mundial.',
       breadcrumb: [['Inicio', '/'], ['Mamografía Móvil', null]],
     }) + contentSection('bg-white', `
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
                 <div>
                     <span class="text-[#0c73ba] font-black tracking-widest uppercase text-sm mb-3 block">Tecnología</span>
-                    <h2 class="text-3xl md:text-4xl font-black text-[#163A5F] mb-6">Equipamiento de vanguardia en terreno</h2>
-                    <p class="text-gray-600 leading-relaxed mb-8">Nuestras unidades móviles permiten realizar mamografías digitales sin que la paciente deba trasladarse a un centro de imagenología. Esto reduce las listas de espera y facilita la adherencia a los programas de detección temprana.</p>
+                    <h2 class="text-3xl md:text-4xl font-black text-[#163A5F] mb-6">Mamógrafo móvil con equipamiento de vanguardia en terreno</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">Nuestra clínica móvil de mamografía permite realizar mamografías digitales sin que la paciente deba trasladarse a un centro de imagenología. El mamógrafo móvil llega a la comuna, al hospital o a la empresa, lo que reduce las listas de espera y facilita la adherencia a los programas de detección temprana.</p>
 ${bullets([
   '<strong>Equipos digitales de última generación:</strong> imágenes de alta resolución para diagnósticos tempranos precisos.',
   '<strong>Complemento con Ecomamaria:</strong> alternativa para mamas densas, que aumenta la tasa de detección en el mismo operativo.',
@@ -378,7 +380,99 @@ ${featureGrid([
   ['hospital', 'Hospitales y servicios de salud', 'Reforzamos la capacidad diagnóstica para reducir listas de espera en imagenología.'],
   ['briefcase', 'Empresas e instituciones', 'Operativos de salud preventiva en las dependencias de su organización, sin que los colaboradores se ausenten.'],
 ], 3)}
+`) + contentSection('bg-white', `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <span class="text-[#0c73ba] font-black tracking-widest uppercase text-sm mb-3 block">Operativos de mamografía</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-[#163A5F] mb-6">Operativos de mamografía para municipios, CESFAM y empresas</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">Un operativo de mamografía consiste en instalar la clínica móvil en un punto definido junto a la institución, atender a las pacientes citadas y entregar los informes por nuestro portal. La institución define el lugar y convoca a las pacientes; nosotros llevamos el mamógrafo móvil y el equipo profesional acreditado.</p>
+                    <p class="text-gray-600 leading-relaxed mb-6">Si su municipio organiza una campaña de «mamografía gratuita en tu comuna», podemos llevar el mamógrafo móvil para realizar los exámenes. Coordinamos con la municipalidad o el CESFAM las fechas, el punto de atención y la entrega de resultados.</p>
+                    <p class="text-gray-600 leading-relaxed">Conozca el paso a paso en nuestro artículo <a href="/blog/como-se-realiza-un-operativo-de-mamografia-movil/" class="text-[#0c73ba] font-bold hover:underline">cómo se realiza un operativo de mamografía móvil</a>.</p>
+                </div>
+                <div class="bg-[#F8FAFC] rounded-3xl p-10 border border-gray-100 shadow-sm">
+                    <h3 class="text-2xl font-black text-[#163A5F] mb-6">Servicios relacionados</h3>
+${bullets([
+  '<a href="/operativos-empresas-instituciones/" class="text-[#0c73ba] font-bold hover:underline">Operativos de salud para empresas e instituciones</a>: mamografía, ecografía y otros exámenes en terreno para empresas, cajas de compensación y municipios.',
+  '<a href="/ecografia-en-terreno/" class="text-[#0c73ba] font-bold hover:underline">Ecografía en terreno</a>: incluye ecografía mamaria, complemento útil en mamas densas.',
+  '<a href="/examenes-ges/" class="text-[#0c73ba] font-bold hover:underline">Exámenes GES</a>: apoyo a instituciones para cumplir las garantías y reducir listas de espera.',
+  '<a href="/convenios-institucionales/" class="text-[#0c73ba] font-bold hover:underline">Convenios institucionales</a>: condiciones para organismos públicos, privados y empresas.',
+])}
+                </div>
+            </div>
 `) + faqSection(faqs) + ctaBand('Agende su unidad móvil', 'Coordinemos un operativo de mamografía móvil para su comuna, hospital o empresa.'),
+  });
+}
+
+/* 1b. Operativos de salud para empresas e instituciones (SEO 31-12-2026) */
+{
+  const path_ = '/operativos-empresas-instituciones/';
+  const COT = `${FORM}?tipo=${encodeURIComponent('Operativo de salud para empresa')}&servicio=${encodeURIComponent('Operativos de salud para empresas e instituciones')}`;
+  const faqs = [
+    ['¿Cuántas personas se requieren para un operativo de salud?', 'Para los operativos de salud, la empresa contratante debe disponer de un mínimo de 30 pacientes por operativo día. Las ferias de salud masivas requieren un mínimo de 100 personas.'],
+    ['¿Qué exámenes se pueden realizar en un operativo?', 'Según el objetivo de su organización, el operativo puede incluir mamografía móvil, ecografía en terreno, rayos X portátiles, electrocardiogramas y densitometría ósea. Definimos juntos la combinación adecuada.'],
+    ['¿Dónde se realiza el operativo?', 'En las dependencias de su organización o en el punto que defina su institución, lo que evita desplazamientos y pérdida de horas laborales. La clínica móvil de mamografía se instala en un punto con acceso universal, comodidad y privacidad.'],
+    ['¿Cómo se entregan los resultados?', 'Los resultados e informes imagenológicos se disponibilizan mediante nuestro sistema RIS-PACS y el portal de pacientes.'],
+  ];
+  pages.push({
+    out: `${path_}index.html`,
+    head: {
+      title: 'Operativos de Salud para Empresas e Instituciones | Exámenes Digitales',
+      description: 'Operativos de salud en terreno para empresas, RR.HH., bienestar, cajas de compensación y municipios: mamografía móvil, ecografía, rayos X y ECG.',
+      canonical: `${SITE}${path_}`,
+      jsonld: ldServiceFaq('Operativos de salud para empresas e instituciones', 'Operativos de salud y exámenes preventivos en terreno para empresas, cajas de compensación, departamentos de bienestar, RR.HH. y municipios.', path_, faqs),
+    },
+    body: hero({
+      badge: 'Empresas e instituciones',
+      h1: 'Operativos de salud para empresas e instituciones',
+      lead: 'Llevamos exámenes preventivos y diagnóstico por imágenes a las dependencias de su organización: empresas, departamentos de bienestar, RR.HH., cajas de compensación y municipios. Su equipo se atiende sin salir del lugar de trabajo o de su comuna.',
+      breadcrumb: [['Inicio', '/'], ['Operativos de salud para empresas e instituciones', null]],
+    }).replace(`<a href="${FORM}" class="bg-[#55c5e9] text-[#163A5F] px-8 py-4 rounded-full font-black hover:bg-white transition-all text-center shadow-lg">Solicitar Cotización</a>`, `<a href="${COT}" class="bg-[#55c5e9] text-[#163A5F] px-8 py-4 rounded-full font-black hover:bg-white transition-all text-center shadow-lg">Solicitar Cotización</a>`)
+      + contentSection('bg-white', `
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <h2 class="text-3xl md:text-5xl font-black text-[#163A5F] mb-4">Exámenes en terreno para su operativo</h2>
+                <p class="text-lg text-gray-500 font-light">Servicios que realizamos en terreno y que podemos combinar según el objetivo de su operativo de salud.</p>
+            </div>
+${featureGrid([
+  ['heart-pulse', 'Mamografía móvil', 'Clínica móvil con mamógrafo digital para la detección temprana del cáncer de mama. <a href="/mamografia-movil/" class="text-[#0c73ba] font-bold hover:underline">Ver mamografía móvil</a>.'],
+  ['stethoscope', 'Ecografía en terreno', 'Ecógrafos portátiles con ecografista e informe radiológico: ecografías abdominales, mamarias, tiroideas y otras modalidades. <a href="/ecografia-en-terreno/" class="text-[#0c73ba] font-bold hover:underline">Ver ecografía en terreno</a>.'],
+  ['scan', 'Rayos X portátiles', 'Radiografías en terreno con equipos portátiles y detectores directos, con tecnología digital.'],
+  ['activity', 'Electrocardiogramas', 'Electrocardiogramas para operativos de salud y evaluación ambulatoria en terreno.'],
+  ['bone', 'Densitometría ósea', 'Densitómetros óseos portátiles para operativos preventivos y evaluación oportuna de la salud ósea.'],
+  ['file-check', 'Exámenes GES', 'Apoyo a instituciones para cumplir las garantías GES y reducir listas de espera. <a href="/examenes-ges/" class="text-[#0c73ba] font-bold hover:underline">Ver exámenes GES</a>.'],
+], 3)}
+`) + contentSection('bg-[#F8FAFC]', `
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <h2 class="text-3xl md:text-5xl font-black text-[#163A5F] mb-4">¿Para quiénes son estos operativos?</h2>
+                <p class="text-lg text-gray-500 font-light">Adaptamos el operativo al tipo de organización, al número de personas y a los plazos de su programa.</p>
+            </div>
+${featureGrid([
+  ['briefcase', 'Empresas, RR.HH. y bienestar', 'Operativos de salud preventiva en las dependencias de su organización, sin que los colaboradores se ausenten, y ferias de salud para sus trabajadores.'],
+  ['users', 'Cajas de compensación', 'Operativos y ferias de salud para los trabajadores afiliados y sus familias, en coordinación con su equipo de beneficios.'],
+  ['building-2', 'Municipios y CESFAM', 'Operativos de mamografía y ecografía en la comuna, en apoyo a los programas preventivos y a las metas sanitarias comunales.'],
+], 3)}
+`) + contentSection('bg-white', `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-black text-[#163A5F] mb-6">Cómo organizamos su operativo</h2>
+                    <p class="text-gray-600 leading-relaxed mb-8">Realizamos operativos de salud preventiva en las dependencias de su organización, además de charlas de educación sanitaria y operativos para abordar problemas de salud específicos. Coordinamos con su contraparte la planificación, la atención y la entrega de resultados.</p>
+${bullets([
+  '<strong>Operativos de salud:</strong> la empresa contratante debe disponer de un mínimo de 30 pacientes por operativo día.',
+  '<strong>Ferias de salud:</strong> operativo masivo para todos los trabajadores que lo soliciten dentro del horario, con un mínimo de 100 personas.',
+  '<strong>Entrega de resultados:</strong> informes disponibilizados mediante nuestro sistema RIS-PACS y el portal de pacientes.',
+  '<strong>Cobertura nacional:</strong> nos desplazamos donde usted nos necesite, en todo Chile.',
+])}
+                    <p class="text-gray-600 leading-relaxed mt-8">Revise las condiciones en <a href="/convenios-institucionales/" class="text-[#0c73ba] font-bold hover:underline">convenios institucionales</a> y nuestra trayectoria en <a href="/experiencia/" class="text-[#0c73ba] font-bold hover:underline">experiencia y respaldo</a>.</p>
+                </div>
+                <div class="bg-[#F8FAFC] rounded-3xl p-8 md:p-10 border border-gray-100 shadow-sm">
+                    <h2 class="text-2xl font-black text-[#163A5F] mb-6">Cotice su operativo de salud</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6">Cuéntenos qué exámenes necesita, para cuántas personas y en qué comuna. Le respondemos con una propuesta.</p>
+                    <div class="flex flex-col gap-4">
+                        <a href="${COT}" class="bg-[#0c73ba] text-white py-4 px-8 rounded-xl font-black text-lg hover:bg-[#163A5F] transition-all text-center shadow-lg flex items-center justify-center gap-2">Solicitar cotización <i data-lucide="chevron-right" class="w-5 h-5"></i></a>
+                        <a href="${waLink('Hola, quisiera cotizar un operativo de salud para mi empresa o institución.')}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] text-white py-4 px-8 rounded-xl font-bold hover:brightness-110 transition-all flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-5 h-5"></i> Cotizar por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+`) + faqSection(faqs) + ctaBand('Cotice su operativo de salud', 'Coordinemos un operativo de salud en terreno para su empresa, caja de compensación o municipio.', 'Solicitar Cotización').replace(`<a href="${FORM}" class=`, `<a href="${COT}" class=`),
   });
 }
 
@@ -1046,7 +1140,8 @@ index = index.replace(/<script src="https:\/\/unpkg\.com\/lucide@latest"><\/scri
 
 // Reemplazar header y footer por los compartidos
 index = index.replace(/<!-- Header & Navegación -->[\s\S]*?<\/header>/, header().trim());
-index = index.replace(/<!-- Footer Premium -->[\s\S]*?<\/footer>/, footer().replace(/<script src="\/js\/main\.js" defer><\/script>/, '').trim());
+// Hasta el final del archivo: el pie compartido ya trae </body></html>; así no se acumulan cierres duplicados en cada build.
+index = index.replace(/<!-- Footer Premium -->[\s\S]*$/, footer().trim());
 
 // Quitar <style> inline y <script> inline (ahora en /css/styles.css y /js/main.js)
 index = index.replace(/[ \t]*<!-- Estilos y Animaciones Personalizadas -->\r?\n[ \t]*<style>[\s\S]*?<\/style>\r?\n/, '');
@@ -1066,6 +1161,7 @@ console.log('  ✓ index.html actualizado');
 const urls = [
   { loc: '/', priority: '1.0', freq: 'monthly' },
   { loc: '/mamografia-movil/', priority: '0.9', freq: 'monthly' },
+  { loc: '/operativos-empresas-instituciones/', priority: '0.9', freq: 'monthly' },
   { loc: '/ecografia-en-terreno/', priority: '0.9', freq: 'monthly' },
   { loc: '/examenes-ges/', priority: '0.9', freq: 'monthly' },
   { loc: '/convenios-institucionales/', priority: '0.8', freq: 'monthly' },
