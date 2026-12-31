@@ -1115,7 +1115,6 @@ function write(rel, content) {
 }
 
 console.log('Generando páginas...');
-fs.rmSync(path.join(ROOT, 'medico-a-domicilio', 'index.html'), { force: true });
 for (const p of pages) {
   let html = head(p.head) + header() + p.body + footer();
   if (p.domicilio) {
@@ -1165,7 +1164,7 @@ const domicilioInicio = '<!-- Atención a domicilio: inicio -->\n' +
     '<div class="container mx-auto px-4 md:px-8">\n' +
     '<div class="text-center max-w-3xl mx-auto mb-12">\n' +
     '<h2 class="text-4xl md:text-5xl font-black text-[#163A5F] mb-6">Atención a domicilio</h2>\n' +
-    '<p class="text-lg text-gray-600">Radiografía y ecografía para pacientes que necesitan o prefieren atenderse en su casa.</p>\n' +
+    '<p class="text-lg text-gray-600">Radiografía, ecografía y consulta médica a domicilio en toda la Región Metropolitana, sin recargo por traslado.</p>\n' +
     '</div>\n' +
     '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">\n' +
     DOM_LINKS.map(([t, h]) => '<a href="' + h + '" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">' + t + ' <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>').join('\n') +

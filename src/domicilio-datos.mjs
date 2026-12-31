@@ -1,5 +1,5 @@
-// Única fuente de precios y comunas para las páginas de atención a domicilio.
-// Reemplazar los marcadores pendientes antes de publicar.
+// Única fuente de precios, servicios y zona base para las páginas de atención a domicilio.
+// Cobertura en toda la Región Metropolitana, sin recargo por traslado.
 const RX = ['Tórax', 'Extremidades', 'Cadera y pelvis', 'Columna', 'Cavum', 'Senos paranasales'];
 const ECO = [
   'Abdominal y renal',
@@ -13,9 +13,6 @@ const ECO = [
 // Cambiar a true y regenerar para volver a mostrar la reserva en línea provisional.
 export const RESERVA_ONLINE = false;
 
-// Datos conservados para una futura página de consulta médica; no se publican.
-export const PRECIO_MEDICO = { id: 'medico', nombre: 'Consulta médica programada', precioPrueba: null, detalle: '[POR CONFIRMAR: qué incluye la consulta médica]' };
-
 export const DOMICILIO = {
   actualizado: '31-12-2026',
   actualizadoISO: '2026-12-31',
@@ -24,16 +21,13 @@ export const DOMICILIO = {
   comunas: ['Lampa', 'Colina', 'Quilicura', 'Tiltil'].map((nombre) => ({
     nombre,
     dias: 'Lunes a domingo, de 9:00 a 18:00',
-    recargo: 'Sin recargo',
   })),
   precios: [
-    { id: 'radiografia', nombre: 'Radiografía con equipo portátil', precio: 90000, precioPrueba: null, detalle: RX.join(', ') },
-    { id: 'ecografia', nombre: 'Ecografía', precio: 90000, precioPrueba: null, detalle: ECO.join('; ') + '. Todas al mismo precio por examen.' },
-    { id: 'paquete', nombre: 'Paquete radiografía + ecografía', precio: 180000, precioPrueba: null, detalle: 'Radiografía y ecografía en una sola visita' },
-  ],
-  preparacionEco: [
-    ['Abdominal y renal', 'Ayuno de 4 horas como mínimo. No suspenda la metformina ni otros medicamentos habituales, salvo indicación de su médico.'],
-    ['Pelviana transabdominal y renal', 'Presentarse con la vejiga llena.'],
-    ['Mamaria; tiroides y partes blandas de cuello; musculoesquelética; Doppler venoso de extremidades inferiores', 'Sin preparación especial.'],
+    { id: 'radiografia', nombre: 'Radiografía con equipo portátil', precio: 90000, precioPrueba: null, path: '/radiografia-a-domicilio/' },
+    { id: 'ecografia', nombre: 'Ecografía', precio: 90000, precioPrueba: null, path: '/ecografia-a-domicilio/' },
+    { id: 'medico', nombre: 'Consulta médica programada en su domicilio', precio: 50000, precioPrueba: null, path: '/medico-a-domicilio/' },
+    { id: 'paquete', nombre: 'Radiografía + ecografía', precio: 170000, precioPrueba: null, path: '/examenes-a-domicilio/' },
+    { id: 'medico-radiografia', nombre: 'Consulta médica + radiografía', precio: 130000, precioPrueba: null, path: '/medico-a-domicilio/' },
+    { id: 'medico-ecografia', nombre: 'Consulta médica + ecografía', precio: 130000, precioPrueba: null, path: '/medico-a-domicilio/' },
   ],
 };

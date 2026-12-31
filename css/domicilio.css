@@ -81,11 +81,17 @@
 @media (min-width:768px) {
 .dom-tabla:not(.dom-prep) { table-layout:fixed; }
 .dom-tabla:not(.dom-prep) th, .dom-tabla:not(.dom-prep) td { overflow-wrap:normal; width:auto; }
-.dom-tabla:not(.dom-prep) tr > :first-child { width:32%; }
-.dom-tabla:not(.dom-prep) th[scope="row"]:first-child { width:32%; }
-.dom-tabla:not(.dom-prep) tr > :nth-child(2) { width:21%; }
+ .dom-tabla:not(.dom-prep) tr > :first-child { width:68%; }
+.dom-tabla:not(.dom-prep) th[scope="row"]:first-child { width:68%; }
+.dom-tabla:not(.dom-prep) tr > :nth-child(2) { width:32%; }
 }
 
 @media (min-width:768px) {
  .dom-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+.domicilio .dom-card p .dom-precio, .domicilio .dom-precio-ref .dom-precio { display:inline; }
+.domicilio .dom-precio-ref .dom-precio { display:inline; }
+@media (min-width:1024px) {
+ .dom-grid.dom-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }

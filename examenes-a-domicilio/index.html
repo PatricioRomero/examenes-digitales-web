@@ -11,8 +11,8 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exámenes a Domicilio en Santiago RM | Exámenes Digitales</title>
-    <meta name="description" content="Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.">
+    <title>Exámenes y Consulta Médica a Domicilio | Exámenes Digitales</title>
+    <meta name="description" content="Radiografías, ecografías y consulta médica a domicilio en toda la Región Metropolitana, sin recargo. De lunes a domingo de 9:00 a 18:00.">
     <link rel="canonical" href="https://examenesdigitales.cl/examenes-a-domicilio/">
     <meta name="robots" content="index, follow">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,15 +21,15 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://examenesdigitales.cl/examenes-a-domicilio/">
     <meta property="og:site_name" content="Exámenes Digitales">
-    <meta property="og:title" content="Exámenes a Domicilio en Santiago RM | Exámenes Digitales">
-    <meta property="og:description" content="Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.">
+    <meta property="og:title" content="Exámenes y Consulta Médica a Domicilio | Exámenes Digitales">
+    <meta property="og:description" content="Radiografías, ecografías y consulta médica a domicilio en toda la Región Metropolitana, sin recargo. De lunes a domingo de 9:00 a 18:00.">
     <meta property="og:image" content="https://examenesdigitales.cl/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="es_CL">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Exámenes a Domicilio en Santiago RM | Exámenes Digitales">
-    <meta name="twitter:description" content="Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.">
+    <meta name="twitter:title" content="Exámenes y Consulta Médica a Domicilio | Exámenes Digitales">
+    <meta name="twitter:description" content="Radiografías, ecografías y consulta médica a domicilio en toda la Región Metropolitana, sin recargo. De lunes a domingo de 9:00 a 18:00.">
     <meta name="twitter:image" content="https://examenesdigitales.cl/assets/img/og-image.jpg">
     <meta name="theme-color" content="#0c73ba" />
 
@@ -45,8 +45,8 @@
       "@type": "MedicalWebPage",
       "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#pagina",
       "url": "https://examenesdigitales.cl/examenes-a-domicilio/",
-      "name": "Exámenes a Domicilio en Santiago RM | Exámenes Digitales",
-      "description": "Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.",
+      "name": "Exámenes y Consulta Médica a Domicilio | Exámenes Digitales",
+      "description": "Radiografías, ecografías y consulta médica a domicilio en toda la Región Metropolitana, sin recargo. De lunes a domingo de 9:00 a 18:00.",
       "inLanguage": "es-CL",
       "isPartOf": {
         "@id": "https://examenesdigitales.cl/#website"
@@ -84,47 +84,109 @@
       "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#servicio",
       "name": "Exámenes a domicilio",
       "serviceType": "Exámenes a domicilio",
-      "description": "Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.",
+      "description": "Radiografías, ecografías y consulta médica a domicilio en toda la Región Metropolitana, sin recargo. De lunes a domingo de 9:00 a 18:00.",
       "url": "https://examenesdigitales.cl/examenes-a-domicilio/",
       "provider": {
         "@id": "https://examenesdigitales.cl/#organizacion"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Lampa"
-        },
-        {
-          "@type": "City",
-          "name": "Colina"
-        },
-        {
-          "@type": "City",
-          "name": "Quilicura"
-        },
-        {
-          "@type": "City",
-          "name": "Tiltil"
-        }
-      ],
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Región Metropolitana de Santiago"
+      },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#catalogo",
         "name": "Servicios a domicilio de Exámenes Digitales",
         "itemListElement": [
           {
-            "@type": "Service",
-            "@id": "https://examenesdigitales.cl/radiografia-a-domicilio/#servicio",
-            "name": "Radiografía a domicilio",
-            "serviceType": "Radiografía a domicilio",
-            "url": "https://examenesdigitales.cl/radiografia-a-domicilio/"
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-radiografia",
+            "name": "Radiografía con equipo portátil",
+            "price": "90000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/radiografia-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
           },
           {
-            "@type": "Service",
-            "@id": "https://examenesdigitales.cl/ecografia-a-domicilio/#servicio",
-            "name": "Ecografía a domicilio",
-            "serviceType": "Ecografía a domicilio",
-            "url": "https://examenesdigitales.cl/ecografia-a-domicilio/"
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-ecografia",
+            "name": "Ecografía",
+            "price": "90000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/ecografia-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-medico",
+            "name": "Consulta médica programada en su domicilio",
+            "price": "50000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/medico-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-paquete",
+            "name": "Radiografía + ecografía",
+            "price": "170000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/examenes-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-medico-radiografia",
+            "name": "Consulta médica + radiografía",
+            "price": "130000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/medico-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
+          },
+          {
+            "@type": "Offer",
+            "@id": "https://examenesdigitales.cl/examenes-a-domicilio/#precio-medico-ecografia",
+            "name": "Consulta médica + ecografía",
+            "price": "130000",
+            "priceCurrency": "CLP",
+            "url": "https://examenesdigitales.cl/medico-a-domicilio/#precios",
+            "areaServed": {
+              "@type": "AdministrativeArea",
+              "name": "Región Metropolitana de Santiago"
+            },
+            "seller": {
+              "@id": "https://examenesdigitales.cl/#organizacion"
+            }
           }
         ]
       }
@@ -136,7 +198,7 @@
 <body class="font-sans text-[#4B5563] antialiased bg-[#F8FAFC] selection:bg-[#55c5e9] selection:text-white overflow-x-hidden">
 
     <!-- Botón Flotante WhatsApp -->
-    <a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20ex%C3%A1menes%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer"
+    <a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer"
        class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 transition-all duration-300 flex items-center justify-center group">
         <i data-lucide="message-circle" class="w-8 h-8 animate-pulse"></i>
         <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs group-hover:ml-3 transition-all duration-500 ease-in-out font-bold">Asesoría Inmediata</span>
@@ -174,6 +236,7 @@
 <a href="/examenes-a-domicilio/">Exámenes a Domicilio</a>
 <a href="/radiografia-a-domicilio/">Radiografía a Domicilio</a>
 <a href="/ecografia-a-domicilio/">Ecografía a Domicilio</a>
+<a href="/medico-a-domicilio/">Consulta Médica a Domicilio</a>
                     </div>
                 </details>
                 <a href="/#contacto" class="bg-gradient-to-r from-[#0c73ba] to-[#1E5F74] !text-white px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(12,115,186,0.5)] transition-all hover:-translate-y-1">Cotizar Proyecto</a>
@@ -197,6 +260,7 @@
 <a href="/examenes-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Exámenes a Domicilio</a>
 <a href="/radiografia-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Radiografía a Domicilio</a>
 <a href="/ecografia-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Ecografía a Domicilio</a>
+<a href="/medico-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Consulta Médica a Domicilio</a>
 <a href="https://ris.examenesdigitales.cl/portal" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Portal Paciente</a>
             <a href="/#contacto" class="bg-[#163A5F] text-white px-6 py-4 rounded-xl font-bold text-center text-lg mt-3 shadow-lg">Contactar a Comercial</a>
         </div>
@@ -215,108 +279,80 @@
             </nav>
             <div class="inline-flex items-center gap-2 bg-[#ffffff15] border border-white/20 text-[#55c5e9] px-5 py-2 rounded-full text-sm font-bold mb-6 tracking-widest uppercase backdrop-blur-md"><i data-lucide="activity" class="w-4 h-4"></i> Atención a domicilio</div>
             <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight max-w-4xl">Exámenes a domicilio en la Región Metropolitana</h1>
-            <p class="text-xl text-blue-100 font-light leading-relaxed max-w-3xl">Exámenes Digitales SpA realiza radiografías y ecografías a domicilio en la Región Metropolitana, con cobertura inicial en Lampa, Colina, Quilicura y Tiltil. Es un servicio de imagenología para pacientes que necesitan o prefieren atenderse en su casa. Para solicitarlo, escríbanos por WhatsApp e indíquenos su comuna.</p>
+            <p class="text-xl text-blue-100 font-light leading-relaxed max-w-3xl">Exámenes Digitales realiza radiografías y ecografías a domicilio, además de consultas médicas programadas en su hogar. Atendemos en toda la Región Metropolitana, sin recargo por traslado. Atendemos de lunes a domingo, de 9:00 a 18:00, y estamos disponibles cuando lo necesiten.</p>
             <div class="dom-actions">
-<a class="dom-btn dom-btn-wa" href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20ex%C3%A1menes%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+<a class="dom-btn dom-btn-wa" href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 9918 7629</a>
 <a class="dom-btn dom-btn-light" href="tel:+56930168791">Llamar al +56 9 3016 8791</a>
 
 </div>
         </div>
     </section>
-<div class="dom-borrador" role="note"><div class="container mx-auto px-4 md:px-8"><strong>Vista previa – no publicar:</strong> esta página contiene información por confirmar.</div></div>
+<div class="dom-borrador" role="note"><div class="container mx-auto px-4 md:px-8"><strong>Vista previa – no publicar:</strong> esta versión se encuentra en el sitio de pruebas.</div></div>
 
-    <section id="presentacion" class="dom-section dom-white">
+    <section id="servicios" class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>Radiografía y ecografía en su hogar</h2>
-        <p>Exámenes Digitales SpA realiza radiografías y ecografías a domicilio en la Región Metropolitana. Ofrecemos exámenes a domicilio en Lampa, exámenes a domicilio en Colina, exámenes a domicilio en Quilicura y exámenes a domicilio en Tiltil.</p><p>El servicio comienza en la segunda quincena de enero de 2027.</p>
+        <h2>Servicios que realizamos a domicilio</h2>
+        <div class="dom-grid"><div class="dom-card"><h3>Radiografías con equipo portátil</h3><p><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></p><ul><li>Tórax</li><li>Extremidades</li><li>Cadera y pelvis</li><li>Columna</li><li>Cavum</li><li>Senos paranasales</li></ul></div><div class="dom-card"><h3>Ecografías a domicilio</h3><p><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></p><ul><li>Abdominal y renal</li><li>Mamaria</li><li>Tiroides y partes blandas de cuello</li><li>Musculoesquelética</li><li>Doppler venoso de extremidades inferiores</li><li>Pelviana transabdominal</li></ul></div><div class="dom-card"><h3>Consulta médica a domicilio</h3><p><span class="dom-precio dom-precio-final"><strong>$50.000</strong></span></p><p>Consulta médica programada en su domicilio.</p><a href="/medico-a-domicilio/" class="dom-link">Conozca la consulta médica a domicilio</a></div></div><ul class="dom-related"><li><a href="/radiografia-a-domicilio/" class="dom-link">Conozca la radiografía a domicilio</a></li><li><a href="/ecografia-a-domicilio/" class="dom-link">Conozca la ecografía a domicilio</a></li></ul>
       </div>
     </section>
 
-    <section id="servicios" class="dom-section dom-gray">
+    <section id="pacientes" class="dom-section dom-gray">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>Servicios a domicilio</h2>
-        <div class="dom-grid">
-<a class="dom-card" href="/radiografia-a-domicilio/"><h3>Radiografía a domicilio</h3><p>Radiografía digital en su casa con equipo portátil.</p><span>Ver radiografía a domicilio →</span></a>
-<a class="dom-card" href="/ecografia-a-domicilio/"><h3>Ecografía a domicilio</h3><p>Ecografía o ecotomografía para pacientes que se atienden en su casa.</p><span>Ver ecografía a domicilio →</span></a>
-</div>
+        <h2>Atención a pacientes postrados</h2>
+        <p>Atendemos a pacientes postrados, adultos mayores, personas con movilidad reducida y pacientes que prefieren atenderse en casa. Llevamos la atención hasta el domicilio para evitar que el paciente tenga que trasladarse.</p>
       </div>
     </section>
 
-    <section id="pacientes" class="dom-section dom-white">
+    <section id="precios" class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>¿A quién está dirigido?</h2>
-        <p>La atención a domicilio está dirigida a adultos mayores, pacientes con movilidad reducida y pacientes que prefieren atenderse en casa.</p><p>Los mínimos publicados para los operativos institucionales no se aplican a pacientes individuales que solicitan atención a domicilio. <mark class="dom-pendiente">[POR CONFIRMAR: mínimos institucionales para pacientes a domicilio]</mark></p>
+        <h2>Precios y combinaciones</h2>
+        <p>Puede combinar servicios en una misma visita.</p><div class="dom-tabla-wrap"><table class="dom-tabla dom-tabla-precios"><caption>Precios de atención a domicilio</caption><thead><tr><th scope="col">Prestación</th><th scope="col">Precio</th></tr></thead><tbody><tr><th scope="row"><a href="/radiografia-a-domicilio/" class="dom-link">Radiografía con equipo portátil</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></td></tr><tr><th scope="row"><a href="/ecografia-a-domicilio/" class="dom-link">Ecografía</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></td></tr><tr><th scope="row"><a href="/medico-a-domicilio/" class="dom-link">Consulta médica programada en su domicilio</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$50.000</strong></span></td></tr><tr><th scope="row"><a href="/examenes-a-domicilio/" class="dom-link">Radiografía + ecografía</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$170.000</strong></span></td></tr><tr><th scope="row"><a href="/medico-a-domicilio/" class="dom-link">Consulta médica + radiografía</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$130.000</strong></span></td></tr><tr><th scope="row"><a href="/medico-a-domicilio/" class="dom-link">Consulta médica + ecografía</a></th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$130.000</strong></span></td></tr></tbody></table></div><p>Sin recargo por traslado en toda la Región Metropolitana.</p>
       </div>
     </section>
 
     <section id="como-solicitar" class="dom-section dom-gray">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Cómo solicitar la atención</h2>
-        <ol class="dom-steps">
-<li><h3>Escriba por WhatsApp</h3><p>Indíquenos el servicio que necesita y la comuna donde se realizará la atención.</p></li>
-<li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
-<li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
-</ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. </p><p>Como no se exige orden médica, un Tecnólogo Médico revisa y justifica su solicitud antes de confirmar la visita.</p>
-      </div>
-    </section>
-
-    <section id="precios" class="dom-section dom-white">
-      <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>Precios</h2>
-        <p>El paquete de radiografía y ecografía en una sola visita tiene un valor de <span class="dom-precio dom-precio-final"><strong>$180.000</strong></span>.</p><div class="dom-tabla-wrap">
-<table class="dom-tabla">
-<caption>Precios y comunas de atención a domicilio<br><span>Fecha de actualización: <time datetime="2026-12-31">31-12-2026</time></span></caption>
-<thead><tr><th scope="col">Prestación</th><th scope="col">Precio por paciente</th><th scope="col">Detalle</th></tr></thead>
-<tbody>
-<tr><th scope="row">Radiografía con equipo portátil</th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></td><td data-label="Detalle">Tórax, Extremidades, Cadera y pelvis, Columna, Cavum, Senos paranasales</td></tr>
-<tr><th scope="row">Ecografía</th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$90.000</strong></span></td><td data-label="Detalle">Abdominal y renal; Mamaria; Tiroides y partes blandas de cuello; Musculoesquelética; Doppler venoso de extremidades inferiores; Pelviana transabdominal. Todas al mismo precio por examen.</td></tr>
-<tr><th scope="row">Paquete radiografía + ecografía</th><td data-label="Precio"><span class="dom-precio dom-precio-final"><strong>$180.000</strong></span></td><td data-label="Detalle">Radiografía y ecografía en una sola visita</td></tr>
-</tbody>
-<tbody>
-<tr><th scope="col">Comuna de cobertura inicial</th><th scope="col">Recargo por traslado</th><th scope="col">Días y horarios</th></tr>
-<tr><th scope="row">Lampa</th><td data-label="Recargo por traslado">Sin recargo</td><td data-label="Días y horarios">Lunes a domingo, de 9:00 a 18:00</td></tr>
-<tr><th scope="row">Colina</th><td data-label="Recargo por traslado">Sin recargo</td><td data-label="Días y horarios">Lunes a domingo, de 9:00 a 18:00</td></tr>
-<tr><th scope="row">Quilicura</th><td data-label="Recargo por traslado">Sin recargo</td><td data-label="Días y horarios">Lunes a domingo, de 9:00 a 18:00</td></tr>
-<tr><th scope="row">Tiltil</th><td data-label="Recargo por traslado">Sin recargo</td><td data-label="Días y horarios">Lunes a domingo, de 9:00 a 18:00</td></tr>
-</tbody>
-</table>
-</div>
-
-      </div>
-    </section>
-
-    <section id="comunas" class="dom-section dom-gray">
-      <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>Comunas de atención, días y recargos</h2>
-        <p>Atendemos en las comunas de Lampa, Colina, Quilicura y Tiltil, en la Región Metropolitana.</p>
-<p>Horarios de atención a domicilio: lunes a domingo, de 9:00 a 18:00.</p>
-<p>En estas comunas no hay recargo por traslado. Consulte los días por comuna en <a href="#comunas" class="dom-link">la tabla de precios y comunas</a>. Si su comuna no aparece, consúltenos antes de agendar.</p>
+        <ol class="dom-steps"><li><h3>Contáctenos</h3><p>Indíquenos por WhatsApp o por teléfono el servicio que necesita y la comuna donde se encuentra el paciente.</p></li><li><h3>Coordinamos su visita</h3><p>Le explicamos todos los detalles cuando nos contacte para coordinar su visita.</p></li><li><h3>Reciba la visita</h3><p>Un Tecnólogo Médico de Exámenes Digitales acudirá a su domicilio en la fecha y hora acordadas.</p></li></ol><p>Como no se exige orden médica, un Tecnólogo Médico revisa y justifica su solicitud antes de confirmar la visita.</p><p>Puede escribirnos por WhatsApp al <a class="dom-link" href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer">+56 9 9918 7629</a> o llamar al <a href="tel:+56930168791" class="dom-link">+56 9 3016 8791</a>. </p>
       </div>
     </section>
 
     <section id="resultados" class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
-        <h2>Entrega de imágenes e informes</h2>
-        <p>Los exámenes los realiza un Tecnólogo Médico de Exámenes Digitales. Nuestro equipo viste uniforme burdeo.</p><p>Los informes los redacta Patricio Romero, Tecnólogo Médico, y los firma el Dr. Carlos Blanco.</p><p>Las imágenes e informes se entregan en 24 horas mediante el RIS y el portal de pacientes de examenesdigitales.cl.</p>
-<p><a class="dom-btn dom-btn-dark" href="https://ris.examenesdigitales.cl/portal">Ingresar al Portal Paciente</a></p>
+        <h2>Quién realiza los exámenes y quién informa</h2>
+        <p>Los exámenes los realiza un Tecnólogo Médico de Exámenes Digitales. Nuestro equipo viste uniforme burdeo.</p><p>Los informes son redactados por un Tecnólogo Médico y firmados por un médico.</p><p>Los resultados de sus exámenes están disponibles en línea mediante el RIS y el portal de pacientes de examenesdigitales.cl.</p><p><a class="dom-btn dom-btn-dark" href="https://ris.examenesdigitales.cl/portal">Ingresar al Portal Paciente</a></p>
+      </div>
+    </section>
+
+    <section id="por-que-elegirnos" class="dom-section dom-gray">
+      <div class="container mx-auto px-4 md:px-8 dom-inner">
+        <h2>Experiencia, profesionalismo y tecnología</h2>
+        <div class="dom-grid dom-grid-3"><div class="dom-card"><h3>Equipo profesional</h3><p>Tecnólogos Médicos de Exámenes Digitales realizan sus exámenes con uniforme burdeo. Los informes de imagenología son firmados por un médico.</p></div><div class="dom-card"><h3>Tecnología digital</h3><p>Utilizamos equipos digitales portátiles a domicilio. Sus resultados están disponibles en línea mediante el RIS.</p></div><div class="dom-card"><h3>Respaldo de Exámenes Digitales</h3><p>Contamos con el <strong>Sello Empresa Mujer</strong>, una <a href="/mamografia-movil/" class="dom-link">clínica móvil de mamografía</a> y <a href="/operativos-empresas-instituciones/" class="dom-link">operativos para empresas e instituciones</a>.</p></div></div>
+      </div>
+    </section>
+
+    <section id="comunas" class="dom-section dom-white">
+      <div class="container mx-auto px-4 md:px-8 dom-inner">
+        <h2>Cobertura y horarios</h2>
+        <p>Atendemos en toda la Región Metropolitana, sin recargo por traslado.</p><p>Nuestra zona base comprende Lampa, Colina, Quilicura y Tiltil.</p><p>Horario de atención: lunes a domingo, de 9:00 a 18:00. Estamos disponibles cuando lo necesiten.</p>
       </div>
     </section>
 
     <section id="instituciones" class="dom-section dom-gray">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Residencias e instituciones</h2>
-        <p><strong><a href="/operativos-empresas-instituciones/" class="dom-link">¿Residencia o institución? Cotice un convenio</a></strong></p>
+        <p>También ofrecemos radiografías y ecografías para residencias e instituciones.</p><p><strong><a href="/operativos-empresas-instituciones/" class="dom-link">¿Residencia o institución? Cotice un convenio</a></strong></p>
       </div>
     </section>
     <section id="preguntas-frecuentes" class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Preguntas frecuentes</h2>
-        <div class="dom-faqs"><article><h3>¿En qué comunas atienden?</h3><p>Atendemos en Lampa, Colina, Quilicura y Tiltil. Si su comuna no aparece, consúltenos antes de agendar.</p></article>
-<article><h3>¿Cuánto cuesta la atención?</h3><p>Los valores están en la tabla de esta página. La radiografía simple cuesta <strong>$90.000</strong>, la ecografía general <strong>$90.000</strong> y el paquete de ambos exámenes en una sola visita <strong>$180.000</strong>. En Lampa, Colina, Quilicura y Tiltil no hay recargo por traslado.</p></article>
-<article><h3>¿Se pueden realizar varios exámenes en una misma visita?</h3><p>Sí. Puede realizarse una radiografía y una ecografía en una misma visita. El paquete de ambos exámenes cuesta <strong>$180.000</strong>.</p></article>
-<article><h3>¿Necesito una orden médica?</h3><p>No. No se exige orden médica para radiografía ni para ecografía.</p></article>
-<article><h3>¿Atienden por Fonasa o Isapre?</h3><p>La atención es únicamente particular. Entregamos una boleta para que el paciente solicite el reembolso a su Fonasa o Isapre. No utilizamos bonos.</p></article>
-<article><h3>¿Cómo recibo los resultados?</h3><p>Las imágenes e informes de radiografía y ecografía se entregan mediante el RIS y el portal de pacientes de examenesdigitales.cl, en un plazo de 24 horas.</p></article></div>
+        <div class="dom-faqs"><article><h3>¿Dónde y en qué horarios atienden?</h3><p>Atendemos en toda la Región Metropolitana, sin recargo por traslado. El horario es de lunes a domingo, de 9:00 a 18:00. Estamos disponibles cuando lo necesiten.</p></article>
+<article><h3>¿Atienden a pacientes postrados?</h3><p>Sí, atendemos a pacientes postrados en su domicilio.</p></article>
+<article><h3>¿Se pueden realizar varios exámenes en una misma visita?</h3><p>Sí. La radiografía y la ecografía en una misma visita tienen un valor de $170.000.</p></article>
+<article><h3>¿Necesito una orden médica?</h3><p>Como no se exige orden médica, un Tecnólogo Médico revisa y justifica su solicitud antes de confirmar la visita.</p></article>
+<article><h3>¿Cómo coordino la visita?</h3><p>Escríbanos por WhatsApp al +56 9 9918 7629 o llámenos al +56 9 3016 8791. Le explicamos todos los detalles cuando nos contacte para coordinar su visita.</p></article>
+<article><h3>¿Cómo recibo los resultados?</h3><p>Los resultados están disponibles en línea mediante el RIS y el portal de pacientes de examenesdigitales.cl.</p></article></div>
       </div>
     </section>
 
@@ -326,6 +362,7 @@
         <ul class="dom-related">
           <li><a href="/radiografia-a-domicilio/" class="dom-link">Radiografía a Domicilio</a></li>
 <li><a href="/ecografia-a-domicilio/" class="dom-link">Ecografía a Domicilio</a></li>
+<li><a href="/medico-a-domicilio/" class="dom-link">Consulta Médica a Domicilio</a></li>
           <li><a href="/operativos-empresas-instituciones/" class="dom-link">Operativos para empresas e instituciones</a></li>
           
           <li><a href="https://ris.examenesdigitales.cl/portal" class="dom-link">Portal Paciente: ver mis resultados</a></li>
@@ -335,9 +372,9 @@
     <section class="dom-section dom-final">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Solicite su atención a domicilio</h2>
-        <p>Indíquenos qué servicio necesita y en qué comuna se encuentra el paciente.</p>
+        <p>Indíquenos qué servicio necesita y en qué comuna se encuentra el paciente. Le explicamos todos los detalles cuando nos contacte para coordinar su visita.</p>
         <div class="dom-actions">
-<a class="dom-btn dom-btn-wa" href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20ex%C3%A1menes%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
+<a class="dom-btn dom-btn-wa" href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer">WhatsApp +56 9 9918 7629</a>
 <a class="dom-btn dom-btn-outline" href="tel:+56930168791">Llamar al +56 9 3016 8791</a>
 
 </div>
@@ -361,7 +398,7 @@
                         Empresa chilena dedicada a la prestación de servicios integrales de diagnóstico por imágenes en terreno. Apoyamos la salud pública y privada resolviendo listas de espera con excelencia técnica y humana, donde el sistema lo necesita.
                     </p>
                     <div class="flex gap-4">
-                        <a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20ex%C3%A1menes%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="bg-white/5 p-3 rounded-full hover:bg-[#25D366] hover:text-white transition-all border border-white/10"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+                        <a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="bg-white/5 p-3 rounded-full hover:bg-[#25D366] hover:text-white transition-all border border-white/10"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
                         <a href="mailto:contacto@examenesdigitales.cl" aria-label="Correo" class="bg-white/5 p-3 rounded-full hover:bg-[#0c73ba] hover:text-white transition-all border border-white/10"><i data-lucide="mail" class="w-5 h-5"></i></a>
                         <a href="tel:+56930168791" aria-label="Teléfono" class="bg-white/5 p-3 rounded-full hover:bg-[#0c73ba] hover:text-white transition-all border border-white/10"><i data-lucide="phone" class="w-5 h-5"></i></a>
                         <a href="https://www.facebook.com/examenesdigitales" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="bg-white/5 p-3 rounded-full hover:bg-[#0c73ba] hover:text-white transition-all border border-white/10"><i data-lucide="facebook" class="w-5 h-5"></i></a>
@@ -379,6 +416,7 @@
                         <li><a href="/examenes-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Exámenes a Domicilio</a></li>
 <li><a href="/radiografia-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Radiografía a Domicilio</a></li>
 <li><a href="/ecografia-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía a Domicilio</a></li>
+<li><a href="/medico-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Consulta Médica a Domicilio</a></li>
                         <li><a href="/experiencia/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Experiencia y Respaldo</a></li>
                     </ul>
                 </div>
@@ -387,7 +425,7 @@
                     <h4 class="text-white font-black mb-6 uppercase text-sm tracking-widest">Contacto</h4>
                     <ul class="space-y-4 text-sm font-medium">
                         <li><a href="tel:+56930168791" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +56 9 3016 8791</a></li>
-                        <li><a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20ex%C3%A1menes%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> +56 9 9918 7629 (WhatsApp)</a></li>
+                        <li><a href="https://wa.me/56999187629?text=Buenos%20d%C3%ADas.%20Quisiera%20consultar%20por%20radiograf%C3%ADas%20y%20ecograf%C3%ADas%20a%20domicilio%20en%20la%20comuna%20de%E2%80%A6" target="_blank" rel="noopener noreferrer" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> +56 9 9918 7629 (WhatsApp)</a></li>
                         <li><a href="mailto:contacto@examenesdigitales.cl" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> contacto@examenesdigitales.cl</a></li>
                         <li><a href="/cotizar/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Solicitar cotización</a></li>
                         <li><a href="https://ris.examenesdigitales.cl/portal" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i> Portal Paciente</a></li>
