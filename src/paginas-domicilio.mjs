@@ -11,7 +11,7 @@ export const PORTAL = 'https://ris.examenesdigitales.cl/portal';
 
 const P = (t) => `<mark class="dom-pendiente">[${t}]</mark>`;
 const A = (href, text) => `<a href="${href}" class="dom-link">${text}</a>`;
-const precioFinal = (n) => `<span class="dom-precio"><strong>$${n.toLocaleString('es-CL')}</strong></span>`;
+const precioFinal = (n) => `<span class="dom-precio dom-precio-final"><strong>$${n.toLocaleString('es-CL')}</strong></span>`;
 const precioPrueba = (n) => `<span class="dom-precio"><strong>$${n.toLocaleString('es-CL')}</strong><span>PRECIO DE PRUEBA – no vigente</span></span>`;
 const comunas = DOMICILIO.comunas.map((c) => c.nombre);
 const listaComunas = comunas.length > 1 ? comunas.slice(0, -1).join(', ') + ' y ' + comunas[comunas.length - 1] : comunas.join('');
@@ -64,8 +64,8 @@ export function crearPaginasDomicilio({ SITE, hero }) {
     return `<p><strong>${p.nombre}:</strong> ${p.precio != null ? precioFinal(p.precio) : p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
   };
   const horarios = `<p>La cobertura inicial comprende las comunas de ${listaComunas}, en la Región Metropolitana. ${P('POR CONFIRMAR: comunas definitivas')}.</p>
-<p>Horarios de atención a domicilio: ${P('POR CONFIRMAR: horarios de atención')}.</p>
-<p>Consulte los días por comuna y los recargos en ${A('#comunas', 'la tabla de precios y comunas')}. Si su comuna no aparece, consúltenos antes de agendar.</p>`;
+<p>Horarios de atención a domicilio: lunes a domingo, de 9:00 a 18:00.</p>
+<p>En estas comunas no hay recargo por traslado. Consulte los días por comuna en ${A('#comunas', 'la tabla de precios y comunas')}. Si su comuna no aparece, consúltenos antes de agendar.</p>`;
   const minimos = `<p>Los mínimos publicados para los operativos institucionales no se aplican a pacientes individuales que solicitan atención a domicilio. ${P('POR CONFIRMAR: mínimos institucionales para pacientes a domicilio')}</p>`;
   const resultados = `<p>Exámenes Digitales dispone de un sistema RIS-PACS y de un portal de pacientes para imágenes e informes. Para la atención a domicilio, los resultados se entregarán mediante ${P('POR CONFIRMAR: canal de entrega de resultados')}.</p>
 <p><a class="dom-btn dom-btn-dark" href="${PORTAL}">Ingresar al Portal Paciente</a></p>`;
@@ -91,7 +91,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
 <li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
 <li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
 </ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p>`],
-        ['precios', 'Precios', `<p>El paquete en una sola visita está sujeto a aprobación. ${P('POR CONFIRMAR: paquete en una sola visita')}</p>__TABLA__`],
+        ['precios', 'Precios', `<p>El paquete de radiografía y ecografía en una sola visita tiene un valor de ${precioFinal(precio('paquete').precio)}.</p>__TABLA__`],
         ['comunas', 'Comunas de atención, días y recargos', horarios],
         ['resultados', 'Entrega de imágenes e informes', resultados],
         ['instituciones', 'Residencias, ELEAM y derivación de pacientes', `<p>Las residencias, los establecimientos de larga estadía para adultos mayores (ELEAM), las empresas de hospitalización domiciliaria y los profesionales que derivan pacientes pueden consultarnos para coordinar la atención.</p>
@@ -100,10 +100,10 @@ export function crearPaginasDomicilio({ SITE, hero }) {
       ],
       faqs: [
         ['¿En qué comunas atienden?', `Atendemos en ${P('comunas confirmadas')}. La cobertura inicial prevista comprende ${listaComunas}. Si su comuna no aparece, consúltenos antes de agendar.`],
-        ['¿Cuánto cuesta la atención?', `Los valores están en la tabla de esta página. Antes de confirmar la hora le informaremos el total, incluido cualquier recargo por traslado. ${P('Completar según precios aprobados.')}`],
-        ['¿Se pueden realizar varios exámenes en una misma visita?', `${P('Sí/no, según aprobación.')} Puede consultar la posibilidad de coordinar más de un servicio en la misma visita.`],
-        ['¿Necesito una orden médica?', P('Requisito confirmado para cada servicio.')],
-        ['¿Atienden por Fonasa o Isapre?', `${P('Condición confirmada')} y ${P('documento que se entrega para solicitar reembolso, si corresponde.')}`],
+        ['¿Cuánto cuesta la atención?', `Los valores están en la tabla de esta página. La radiografía simple cuesta <strong>$90.000</strong>, la ecografía general <strong>$90.000</strong> y el paquete de ambos exámenes en una sola visita <strong>$180.000</strong>. En Lampa, Colina, Quilicura y Tiltil no hay recargo por traslado.`],
+        ['¿Se pueden realizar varios exámenes en una misma visita?', `Sí. Puede realizarse una radiografía y una ecografía en una misma visita. El paquete de ambos exámenes cuesta <strong>$180.000</strong>.`],
+        ['¿Necesito una orden médica?', 'No. No se exige orden médica para radiografía ni para ecografía.'],
+        ['¿Atienden por Fonasa o Isapre?', `La atención es únicamente particular. Entregamos una boleta para que el paciente solicite el reembolso a su Fonasa o Isapre. No utilizamos bonos.`],
         ['¿Cómo recibo los resultados?', `Las imágenes e informes de radiografía y ecografía se entregan mediante ${P('canal confirmado')}, en un plazo de ${P('plazo confirmado')}.`],
       ],
     },
@@ -118,13 +118,13 @@ export function crearPaginasDomicilio({ SITE, hero }) {
         ['presentacion', 'Radiografía digital con equipo portátil', `<p>La radiografía a domicilio permite realizar un examen de rayos X en la casa del paciente mediante un equipo portátil. Las imágenes se obtienen de forma digital, lo que evita que el paciente deba trasladarse para realizarse el examen.</p><p>Equipo destinado a las visitas: ${P('POR CONFIRMAR: equipo de rayos X portátil')}.</p>`],
         ['disponibles', 'Radiografías disponibles y pacientes postrados', `<p>Los rayos X disponibles a domicilio dependerán de la capacidad del equipo: ${P('POR CONFIRMAR: radiografías disponibles')}.</p><p>Atención a pacientes postrados: ${P('POR CONFIRMAR: condiciones para atender a pacientes postrados')}.</p>`],
         ['precios', 'Precio de la radiografía a domicilio', `${precioRef('radiografia')}${precioRef('radiografia-adicional')}__TABLA__`],
-        ['requisitos', 'Requisitos para la radiografía', `<p>Orden médica y aviso en caso de posibilidad de embarazo: ${P('revisión clínica de Patricio: requisitos de orden médica y aviso de posible embarazo')}.</p>`],
+        ['requisitos', 'Requisitos para la radiografía', `<p>No se exige orden médica para realizarse una radiografía.</p><p><strong>Aviso de seguridad:</strong> si existe posibilidad de embarazo, avísenos antes de realizarse la radiografía.</p>`],
         ['preparacion', 'Cómo prepararse y condiciones del domicilio', `<p>Preparación del paciente: ${P('POR CONFIRMAR: preparación para la radiografía')}.</p><p>Lo que necesita el profesional en el domicilio: ${P('POR CONFIRMAR: espacio, acceso y condiciones del domicilio')}.</p>`],
         ['resultados', 'Quién realiza el examen y entrega del informe', `<p>Toma del examen: ${P('POR CONFIRMAR: profesional que realiza la radiografía')}.</p><p>Informe: ${P('POR CONFIRMAR: profesional que informa la radiografía')}. Plazo de entrega: ${P('POR CONFIRMAR: plazo del informe de radiografía')}.</p>${resultados}`],
         ['comunas', 'Comunas y horarios', horarios + minimos],
       ],
       faqs: [
-        ['¿Qué radiografías realizan a domicilio?', `Realizamos ${P('lista confirmada')}. Envíenos su orden para confirmar si el examen puede hacerse en su casa.`],
+        ['¿Qué radiografías realizan a domicilio?', `Realizamos ${P('lista confirmada')}. Indíquenos qué radiografía necesita para confirmar si el examen puede hacerse en su casa. No se exige orden médica.`],
         ['¿Pueden atender a un paciente postrado?', `${P('Respuesta confirmada.')} Indíquenos su condición de movilidad al solicitar la hora.`],
         ['¿Necesita preparación?', P('Indicaciones confirmadas.')],
         ['¿Cuándo recibo el informe?', `${P('Plazo confirmado')}, mediante ${P('canal confirmado')}.`],
@@ -150,7 +150,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
       faqs: [
         ['¿Qué ecografías realizan a domicilio?', P('Lista confirmada.')],
         ['¿Debo ir en ayunas?', `Depende del examen. Le enviaremos las indicaciones de preparación al confirmar su hora. ${P('Ajustar a la tabla aprobada.')}`],
-        ['¿Necesito orden médica?', P('Respuesta confirmada.')],
+        ['¿Necesito orden médica?', 'No. No se exige orden médica para realizarse una ecografía.'],
         ['¿Quién realiza la ecografía?', P('Profesión y modalidad confirmadas.')],
         ['¿Cuándo recibo el informe?', P('Plazo confirmado.')],
         ['¿Realizan ecografías para empresas o instituciones?', `Sí. Consulte nuestra página de ${A('/ecografia-en-terreno/', 'ecografía en terreno')}.`],

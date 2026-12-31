@@ -1175,10 +1175,14 @@ if (index.includes('<!-- Atención a domicilio: inicio -->')) {
   if (!index.includes('<!-- Portal de Pacientes Call-Out -->')) throw new Error('No se encontró el lugar para atención a domicilio en el inicio');
   index = index.replace('<!-- Portal de Pacientes Call-Out -->', () => domicilioInicio + '\n\n    <!-- Portal de Pacientes Call-Out -->');
 }
-index = index.replace(
-  'Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad.',
-  'Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad. <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>.'
-);
+const rxBase = 'Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad.';
+const rxEnlace = '<a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>.';
+const rxInicio = index.indexOf(rxBase);
+if (rxInicio !== -1) {
+  let fin = rxInicio + rxBase.length;
+  while (index.startsWith(' ' + rxEnlace, fin)) fin += 1 + rxEnlace.length;
+  index = index.slice(0, rxInicio) + rxBase + ' ' + rxEnlace + index.slice(fin);
+}
 index = index.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, open, content, close) => {
   const data = JSON.parse(content);
   const org = (data['@graph'] || []).find((n) => n['@id'] === SITE + '/#organizacion');

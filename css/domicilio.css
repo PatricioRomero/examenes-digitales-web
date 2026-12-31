@@ -75,3 +75,5 @@
  .dom-tabla th[scope="row"] { display:block; width:100%; }
 }
 .dom-hero-aviso { margin-top:24px; padding:12px 16px; border-radius:10px; background:#fff3c4; color:#513c00; font-size:14px; max-width:48rem; }
+
+.dom-precio-final strong { color:#163a5f; }
