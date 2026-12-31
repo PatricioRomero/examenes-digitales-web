@@ -41,7 +41,7 @@ export function tablaDomicilio() {
 <caption>Precios y comunas de atención a domicilio<br><span>Fecha de actualización: <time datetime="${DOMICILIO.actualizadoISO}">${DOMICILIO.actualizado}</time></span></caption>
 <thead><tr><th scope="col">Prestación</th><th scope="col">Precio por paciente</th><th scope="col">Detalle</th></tr></thead>
 <tbody>
-${DOMICILIO.precios.map((p) => fila(p.nombre, p.precioPrueba == null ? P('POR CONFIRMAR: precio') : precioPrueba(p.precioPrueba), marcar(p.detalle), '', 'Precio', 'Detalle')).join('\n')}
+${DOMICILIO.precios.map((p) => fila(p.nombre, p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba), marcar(p.detalle), '', 'Precio', 'Detalle')).join('\n')}
 </tbody>
 <tbody>
 <tr><th scope="col">Comuna de cobertura inicial</th><th scope="col">Recargo por traslado</th><th scope="col">Días y horarios</th></tr>
@@ -60,7 +60,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
   const OPS = '/operativos-empresas-instituciones/';
   const precioRef = (id) => {
     const p = precio(id);
-    return `<p><strong>${p.nombre}:</strong> ${p.precioPrueba == null ? P('POR CONFIRMAR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
+    return `<p><strong>${p.nombre}:</strong> ${p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
   };
   const horarios = `<p>La cobertura inicial comprende las comunas de ${listaComunas}, en la Región Metropolitana. ${P('POR CONFIRMAR: comunas definitivas')}.</p>
 <p>Horarios de atención a domicilio: ${P('POR CONFIRMAR: horarios de atención')}.</p>

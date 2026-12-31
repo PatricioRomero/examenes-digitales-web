@@ -14,6 +14,6 @@ export const DOMICILIO = {
     { id: 'ecografia', nombre: 'Ecografía general', precioPrueba: 80000, detalle: '[POR CONFIRMAR: ecografías incluidas en este valor]' },
     { id: 'ecografia-otros', nombre: 'Otros tipos de ecografía', precioPrueba: null, detalle: '[POR CONFIRMAR: otros tipos de ecografía disponibles a domicilio]' },
     { id: 'medico', nombre: 'Consulta médica programada', precioPrueba: 50000, detalle: '[POR CONFIRMAR: qué incluye la consulta médica]' },
-    { id: 'paquete', nombre: 'Paquete en una sola visita', precioPrueba: 200000, detalle: '[POR CONFIRMAR: aprobación y composición del paquete]' },
+    { id: 'paquete', nombre: 'Paquete en una sola visita', precioPrueba: null, detalle: '[POR DEFINIR: precio, aprobación y composición del paquete]' },
   ],
 };
