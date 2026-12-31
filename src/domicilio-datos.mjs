@@ -25,9 +25,9 @@ export const DOMICILIO = {
   precios: [
     { id: 'radiografia', nombre: 'Radiografía con equipo portátil', precio: 90000, precioPrueba: null, path: '/radiografia-a-domicilio/' },
     { id: 'ecografia', nombre: 'Ecografía', precio: 90000, precioPrueba: null, path: '/ecografia-a-domicilio/' },
-    { id: 'medico', nombre: 'Consulta médica programada en su domicilio', precio: 50000, precioPrueba: null, path: '/medico-a-domicilio/' },
+    { id: 'medico', nombre: 'Consulta médica programada en su domicilio', precio: 60000, precioPrueba: null, path: '/medico-a-domicilio/' },
     { id: 'paquete', nombre: 'Radiografía + ecografía', precio: 170000, precioPrueba: null, path: '/examenes-a-domicilio/' },
-    { id: 'medico-radiografia', nombre: 'Consulta médica + radiografía', precio: 130000, precioPrueba: null, path: '/medico-a-domicilio/' },
-    { id: 'medico-ecografia', nombre: 'Consulta médica + ecografía', precio: 130000, precioPrueba: null, path: '/medico-a-domicilio/' },
+    { id: 'medico-radiografia', nombre: 'Consulta médica + radiografía', precio: 140000, precioPrueba: null, path: '/medico-a-domicilio/' },
+    { id: 'medico-ecografia', nombre: 'Consulta médica + ecografía', precio: 140000, precioPrueba: null, path: '/medico-a-domicilio/' },
   ],
 };
