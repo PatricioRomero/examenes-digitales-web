@@ -193,3 +193,46 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { once: true });
   });
 });
+
+// Menú de atención a domicilio
+document.addEventListener('DOMContentLoaded', function () {
+  var menus = document.querySelectorAll('details.dom-menu');
+  document.addEventListener('click', function (e) {
+    menus.forEach(function (m) {
+      if (!m.contains(e.target) || e.target.closest('.dom-menu-panel a')) m.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      menus.forEach(function (m) {
+        if (m.hasAttribute('open')) {
+          m.removeAttribute('open');
+          var sum = m.querySelector('summary');
+          if (sum) sum.focus();
+        }
+      });
+    }
+  });
+});
+
+// Registro de clics de WhatsApp y llamadas en las páginas a domicilio
+document.addEventListener('click', function (e) {
+  var main = document.querySelector('main[data-domicilio]');
+  if (!main || !e.target.closest) return;
+  var a = e.target.closest('a[href]');
+  if (!a) return;
+  var href = a.getAttribute('href');
+  var evento = null;
+  if (href.indexOf('https://wa.me/') === 0) evento = 'whatsapp_click';
+  else if (href.indexOf('tel:') === 0) evento = 'telefono_click';
+  if (!evento) return;
+  try {
+    if (window.gtag) {
+      window.gtag('event', evento, {
+        page_path: window.location.pathname,
+        link_url: href,
+        transport_type: 'beacon'
+      });
+    }
+  } catch (err) { /* analítica opcional */ }
+});

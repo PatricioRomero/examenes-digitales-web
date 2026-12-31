@@ -86,6 +86,7 @@
             "https://youtu.be/C0PPbXOF3zs"
           ],
           "medicalSpecialty": "Radiography",
+          "hasOfferCatalog": {"@type":"OfferCatalog","@id":"https://examenesdigitales.cl/examenes-a-domicilio/#catalogo","name":"Servicios a domicilio de Exámenes Digitales","itemListElement":[{"@type":"Service","@id":"https://examenesdigitales.cl/radiografia-a-domicilio/#servicio","name":"Radiografía a domicilio","serviceType":"Radiografía a domicilio","url":"https://examenesdigitales.cl/radiografia-a-domicilio/"},{"@type":"Service","@id":"https://examenesdigitales.cl/ecografia-a-domicilio/#servicio","name":"Ecografía a domicilio","serviceType":"Ecografía a domicilio","url":"https://examenesdigitales.cl/ecografia-a-domicilio/"},{"@type":"Service","@id":"https://examenesdigitales.cl/medico-a-domicilio/#servicio","name":"Consulta médica a domicilio","serviceType":"Consulta médica a domicilio","url":"https://examenesdigitales.cl/medico-a-domicilio/"}]},
           "knowsAbout": ["Mamografía móvil", "Ecografía en terreno", "Exámenes GES", "Operativos de salud", "Licitaciones públicas de imagenología"]
         },
         {
@@ -153,6 +154,15 @@
                 <a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Exámenes GES</a>
                 <a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Institucional</a>
                 <a href="/blog/" class="hover:text-[#55c5e9] transition-colors nav-link-hover">Blog</a>
+                <details class="dom-menu">
+                    <summary class="hover:text-[#55c5e9] transition-colors">A Domicilio <span aria-hidden="true">▾</span></summary>
+                    <div class="dom-menu-panel">
+<a href="/examenes-a-domicilio/">Exámenes a Domicilio</a>
+<a href="/radiografia-a-domicilio/">Radiografía a Domicilio</a>
+<a href="/ecografia-a-domicilio/">Ecografía a Domicilio</a>
+<a href="/medico-a-domicilio/">Consulta Médica a Domicilio</a>
+                    </div>
+                </details>
                 <a href="/#contacto" class="bg-gradient-to-r from-[#0c73ba] to-[#1E5F74] !text-white px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(12,115,186,0.5)] transition-all hover:-translate-y-1">Cotizar Proyecto</a>
             </nav>
 
@@ -171,6 +181,11 @@
             <a href="/examenes-ges/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Exámenes GES</a>
             <a href="/convenios-institucionales/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Institucional</a>
             <a href="/blog/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Blog</a>
+<a href="/examenes-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Exámenes a Domicilio</a>
+<a href="/radiografia-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Radiografía a Domicilio</a>
+<a href="/ecografia-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Ecografía a Domicilio</a>
+<a href="/medico-a-domicilio/" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Consulta Médica a Domicilio</a>
+<a href="https://ris.examenesdigitales.cl/portal" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">Portal Paciente</a>
             <a href="/#contacto" class="bg-[#163A5F] text-white px-6 py-4 rounded-xl font-bold text-center text-lg mt-3 shadow-lg">Contactar a Comercial</a>
         </div>
     </header>
@@ -659,7 +674,7 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <i data-lucide="check" class="w-5 h-5 text-[#0c73ba] shrink-0 mt-0.5"></i>
-                            <div><strong class="text-[#163A5F] block text-sm">Rayos X portátiles y detectores directos</strong><span class="text-xs text-gray-500">Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad.</span></div>
+                            <div><strong class="text-[#163A5F] block text-sm">Rayos X portátiles y detectores directos</strong><span class="text-xs text-gray-500">Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad. <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>. <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>. <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>.</span></div>
                         </li>
                         <li class="flex items-start gap-3">
                             <i data-lucide="check" class="w-5 h-5 text-[#0c73ba] shrink-0 mt-0.5"></i>
@@ -816,6 +831,23 @@
             </div>
         </div>
     </section>
+
+    <!-- Atención a domicilio: inicio -->
+<section id="domicilio" class="py-24 bg-[#EAF3F8] scroll-mt-24">
+<div class="container mx-auto px-4 md:px-8">
+<div class="text-center max-w-3xl mx-auto mb-12">
+<h2 class="text-4xl md:text-5xl font-black text-[#163A5F] mb-6">Atención a domicilio</h2>
+<p class="text-lg text-gray-600">Imagenología y consulta médica para pacientes que necesitan o prefieren atenderse en su casa.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<a href="/examenes-a-domicilio/" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">Exámenes a Domicilio <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>
+<a href="/radiografia-a-domicilio/" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">Radiografía a Domicilio <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>
+<a href="/ecografia-a-domicilio/" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">Ecografía a Domicilio <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>
+<a href="/medico-a-domicilio/" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">Consulta Médica a Domicilio <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>
+</div>
+</div>
+</section>
+<!-- Atención a domicilio: fin -->
 
     <!-- Portal de Pacientes Call-Out -->
     <section class="bg-[#55c5e9] py-12 relative overflow-hidden">
@@ -988,6 +1020,10 @@
                         <li><a href="/ecografia-en-terreno/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía en Terreno</a></li>
                         <li><a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Cumplimiento GES</a></li>
                         <li><a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Convenios Institucionales</a></li>
+                        <li><a href="/examenes-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Exámenes a Domicilio</a></li>
+<li><a href="/radiografia-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Radiografía a Domicilio</a></li>
+<li><a href="/ecografia-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía a Domicilio</a></li>
+<li><a href="/medico-a-domicilio/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Consulta Médica a Domicilio</a></li>
                         <li><a href="/experiencia/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Experiencia y Respaldo</a></li>
                     </ul>
                 </div>
@@ -999,6 +1035,7 @@
                         <li><a href="https://wa.me/56999187629" target="_blank" rel="noopener noreferrer" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> +56 9 9918 7629 (WhatsApp)</a></li>
                         <li><a href="mailto:contacto@examenesdigitales.cl" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> contacto@examenesdigitales.cl</a></li>
                         <li><a href="/cotizar/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Solicitar cotización</a></li>
+                        <li><a href="https://ris.examenesdigitales.cl/portal" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i> Portal Paciente</a></li>
                         <li><a href="/blog/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="newspaper" class="w-4 h-4"></i> Blog y Noticias</a></li>
                         <li><span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Lampa, Región Metropolitana · Cobertura nacional</span></li>
                     </ul>

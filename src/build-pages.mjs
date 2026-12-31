@@ -8,6 +8,7 @@
  */
 import fs from 'fs';
 import path from 'path';
+import { DOM_LINKS, PORTAL, crearPaginasDomicilio, catalogoDomicilio } from './paginas-domicilio.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const SITE = 'https://examenesdigitales.cl';
@@ -139,6 +140,12 @@ function header() {
             <!-- Nav Desktop -->
             <nav class="hidden lg:flex items-center gap-4 font-semibold nav-text transition-colors text-sm whitespace-nowrap">
 ${NAV.map(([t, h]) => `                <a href="${h}" class="hover:text-[#55c5e9] transition-colors nav-link-hover">${t}</a>`).join('\n')}
+                <details class="dom-menu">
+                    <summary class="hover:text-[#55c5e9] transition-colors">A Domicilio <span aria-hidden="true">▾</span></summary>
+                    <div class="dom-menu-panel">
+${DOM_LINKS.map(([t, h]) => '<a href="' + h + '">' + t + '</a>').join('\n')}
+                    </div>
+                </details>
                 <a href="/#contacto" class="bg-gradient-to-r from-[#0c73ba] to-[#1E5F74] !text-white px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(12,115,186,0.5)] transition-all hover:-translate-y-1">Cotizar Proyecto</a>
             </nav>
 
@@ -151,6 +158,7 @@ ${NAV.map(([t, h]) => `                <a href="${h}" class="hover:text-[#55c5e9
         <!-- Menu Mobile Desplegable -->
         <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full glass-effect shadow-2xl py-6 px-8 flex flex-col gap-5 animate-fade-in-up">
 ${NAV.map(([t, h]) => `            <a href="${h}" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">${t}</a>`).join('\n')}
+${DOM_LINKS.concat([['Portal Paciente', PORTAL]]).map(([t, h]) => '<a href="' + h + '" class="text-left text-[#163A5F] font-bold text-lg border-b border-gray-200 pb-2">' + t + '</a>').join('\n')}
             <a href="/#contacto" class="bg-[#163A5F] text-white px-6 py-4 rounded-xl font-bold text-center text-lg mt-3 shadow-lg">Contactar a Comercial</a>
         </div>
     </header>
@@ -191,6 +199,7 @@ function footer() {
                         <li><a href="/ecografia-en-terreno/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Ecografía en Terreno</a></li>
                         <li><a href="/examenes-ges/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Cumplimiento GES</a></li>
                         <li><a href="/convenios-institucionales/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Convenios Institucionales</a></li>
+                        ${DOM_LINKS.map(([t, h]) => '<li><a href="' + h + '" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> ' + t + '</a></li>').join('\n')}
                         <li><a href="/experiencia/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-4 h-4"></i> Experiencia y Respaldo</a></li>
                     </ul>
                 </div>
@@ -202,6 +211,7 @@ function footer() {
                         <li><a href="${WA2}" target="_blank" rel="noopener noreferrer" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> ${PHONE2} (WhatsApp)</a></li>
                         <li><a href="mailto:${EMAIL}" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> ${EMAIL}</a></li>
                         <li><a href="${FORM}" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Solicitar cotización</a></li>
+                        <li><a href="${PORTAL}" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="monitor" class="w-4 h-4"></i> Portal Paciente</a></li>
                         <li><a href="/blog/" class="hover:text-[#55c5e9] transition-colors flex items-center gap-2"><i data-lucide="newspaper" class="w-4 h-4"></i> Blog y Noticias</a></li>
                         <li><span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Lampa, Región Metropolitana · Cobertura nacional</span></li>
                     </ul>
@@ -461,6 +471,7 @@ ${bullets([
   '<strong>Entrega de resultados:</strong> informes disponibilizados mediante nuestro sistema RIS-PACS y el portal de pacientes.',
   '<strong>Cobertura nacional:</strong> nos desplazamos donde usted nos necesite, en todo Chile.',
 ])}
+                    <p class="text-gray-600 leading-relaxed mt-8">Si busca atención individual para un paciente en su casa, conozca nuestros <a href="/examenes-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">exámenes a domicilio</a>, incluida la <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">radiografía a domicilio</a>.</p>
                     <p class="text-gray-600 leading-relaxed mt-8">Revise las condiciones en <a href="/convenios-institucionales/" class="text-[#0c73ba] font-bold hover:underline">convenios institucionales</a> y nuestra trayectoria en <a href="/experiencia/" class="text-[#0c73ba] font-bold hover:underline">experiencia y respaldo</a>.</p>
                 </div>
                 <div class="bg-[#F8FAFC] rounded-3xl p-8 md:p-10 border border-gray-100 shadow-sm">
@@ -940,6 +951,8 @@ ${featureGrid([
   });
 }
 
+pages.push(...crearPaginasDomicilio({ SITE, hero }));
+
 /* ------------------------- Formulario de solicitud ------------------------- */
 // Formulario nativo. Envía a la hoja de respuestas del Google Form institucional
 // (mismo destino que el formulario anterior) sin sacar al usuario del sitio.
@@ -1103,7 +1116,14 @@ function write(rel, content) {
 
 console.log('Generando páginas...');
 for (const p of pages) {
-  write(p.out, head(p.head) + header() + p.body + footer());
+  let html = head(p.head) + header() + p.body + footer();
+  if (p.domicilio) {
+    html = html
+      .replace('<html lang="es">', '<html lang="es-CL">')
+      .replace('<link rel="stylesheet" href="/css/styles.css">', '<link rel="stylesheet" href="/css/styles.css">\n    <link rel="stylesheet" href="/css/domicilio.css">')
+      .replace(/href="https:\/\/wa\.me\/[^"]*"/g, () => 'href="' + p.domicilio.wa + '"');
+  }
+  write(p.out, html);
 }
 
 /* --- Reescribir index.html: header/footer compartidos + rutas absolutas --- */
@@ -1138,6 +1158,35 @@ index = index.replace(/[ \t]*<!-- Tailwind CSS -->\r?\n[ \t]*<script src="https:
 // Lucide: versión fija y diferida
 index = index.replace(/<script src="https:\/\/unpkg\.com\/lucide@latest"><\/script>/, '<script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>');
 
+// Atención a domicilio en la página de inicio
+const domicilioInicio = '<!-- Atención a domicilio: inicio -->\n' +
+    '<section id="domicilio" class="py-24 bg-[#EAF3F8] scroll-mt-24">\n' +
+    '<div class="container mx-auto px-4 md:px-8">\n' +
+    '<div class="text-center max-w-3xl mx-auto mb-12">\n' +
+    '<h2 class="text-4xl md:text-5xl font-black text-[#163A5F] mb-6">Atención a domicilio</h2>\n' +
+    '<p class="text-lg text-gray-600">Imagenología y consulta médica para pacientes que necesitan o prefieren atenderse en su casa.</p>\n' +
+    '</div>\n' +
+    '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">\n' +
+    DOM_LINKS.map(([t, h]) => '<a href="' + h + '" class="block bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl transition-shadow text-[#163A5F] text-xl font-bold">' + t + ' <span aria-hidden="true" class="text-[#0c73ba]">→</span></a>').join('\n') +
+    '\n</div>\n</div>\n</section>\n<!-- Atención a domicilio: fin -->';
+if (index.includes('<!-- Atención a domicilio: inicio -->')) {
+  index = index.replace(/<!-- Atención a domicilio: inicio -->[\s\S]*?<!-- Atención a domicilio: fin -->/, () => domicilioInicio);
+} else {
+  if (!index.includes('<!-- Portal de Pacientes Call-Out -->')) throw new Error('No se encontró el lugar para atención a domicilio en el inicio');
+  index = index.replace('<!-- Portal de Pacientes Call-Out -->', () => domicilioInicio + '\n\n    <!-- Portal de Pacientes Call-Out -->');
+}
+index = index.replace(
+  'Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad.',
+  'Para radiografías en terreno o a domicilio, con tecnología digital orientada a una atención oportuna y de alta calidad. <a href="/radiografia-a-domicilio/" class="text-[#0c73ba] font-bold hover:underline">Conozca la radiografía a domicilio</a>.'
+);
+index = index.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, open, content, close) => {
+  const data = JSON.parse(content);
+  const org = (data['@graph'] || []).find((n) => n['@id'] === SITE + '/#organizacion');
+  if (!org || org.hasOfferCatalog) return all;
+  const catalogo = JSON.stringify(catalogoDomicilio(SITE));
+  return open + content.replace('"medicalSpecialty": "Radiography",', () => '"medicalSpecialty": "Radiography",\n          "hasOfferCatalog": ' + catalogo + ',') + close;
+});
+
 // Reemplazar header y footer por los compartidos
 index = index.replace(/<!-- Header & Navegación -->[\s\S]*?<\/header>/, header().trim());
 // Hasta el final del archivo: el pie compartido ya trae </body></html>; así no se acumulan cierres duplicados en cada build.
@@ -1162,6 +1211,7 @@ const urls = [
   { loc: '/', priority: '1.0', freq: 'monthly' },
   { loc: '/mamografia-movil/', priority: '0.9', freq: 'monthly' },
   { loc: '/operativos-empresas-instituciones/', priority: '0.9', freq: 'monthly' },
+  ...DOM_LINKS.map(([, loc], i) => ({ loc, priority: i === 0 ? '0.9' : '0.8', freq: 'monthly' })),
   { loc: '/ecografia-en-terreno/', priority: '0.9', freq: 'monthly' },
   { loc: '/examenes-ges/', priority: '0.9', freq: 'monthly' },
   { loc: '/convenios-institucionales/', priority: '0.8', freq: 'monthly' },

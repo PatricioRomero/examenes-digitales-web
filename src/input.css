@@ -56,3 +56,24 @@ header:not(.scrolled) .nav-subtext { color: #BFDBFE; }
 .nav-link-hover:hover::after { width: 100%; }
 
 html { scroll-behavior: smooth; }
+
+/* Menú desplegable de atención a domicilio */
+.dom-menu { position:relative; }
+.dom-menu > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:4px; }
+.dom-menu > summary::-webkit-details-marker { display:none; }
+.dom-menu-panel { position:absolute; top:100%; left:0; margin-top:12px; min-width:275px; background:#fff; color:#163a5f; border:1px solid #e5e7eb; border-radius:14px; padding:8px; box-shadow:0 12px 30px rgba(0,0,0,.2); z-index:60; }
+.dom-menu-panel a { display:block; padding:11px 14px; border-radius:8px; color:#163a5f; }
+.dom-menu-panel a:hover, .dom-menu-panel a:focus-visible { background:#eaf3f8; }
+.dom-menu-panel .dom-menu-portal { border-top:1px solid #e5e7eb; border-radius:0; margin-top:4px; }
+
+#mobile-menu:not(.hidden) { max-height:calc(100vh - 100px); overflow-y:auto; }
+
+/* Ajuste de navegación para incluir atención a domicilio */
+@media (min-width:1280px) and (max-width:1535px) {
+ header > .container { max-width:none; width:100%; padding-left:24px; padding-right:24px; gap:16px; }
+ header nav.lg\:flex { gap:10px; font-size:13px; }
+ header nav.lg\:flex > a:last-child { padding-left:16px; padding-right:16px; }
+}
+@media (min-width:1280px) {
+ header > .container > a:first-child { flex-shrink:0; }
+}
