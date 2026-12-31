@@ -11,6 +11,7 @@ export const PORTAL = 'https://ris.examenesdigitales.cl/portal';
 
 const P = (t) => `<mark class="dom-pendiente">[${t}]</mark>`;
 const A = (href, text) => `<a href="${href}" class="dom-link">${text}</a>`;
+const precioFinal = (n) => `<span class="dom-precio"><strong>$${n.toLocaleString('es-CL')}</strong></span>`;
 const precioPrueba = (n) => `<span class="dom-precio"><strong>$${n.toLocaleString('es-CL')}</strong><span>PRECIO DE PRUEBA – no vigente</span></span>`;
 const comunas = DOMICILIO.comunas.map((c) => c.nombre);
 const listaComunas = comunas.length > 1 ? comunas.slice(0, -1).join(', ') + ' y ' + comunas[comunas.length - 1] : comunas.join('');
@@ -41,7 +42,7 @@ export function tablaDomicilio() {
 <caption>Precios y comunas de atención a domicilio<br><span>Fecha de actualización: <time datetime="${DOMICILIO.actualizadoISO}">${DOMICILIO.actualizado}</time></span></caption>
 <thead><tr><th scope="col">Prestación</th><th scope="col">Precio por paciente</th><th scope="col">Detalle</th></tr></thead>
 <tbody>
-${DOMICILIO.precios.map((p) => fila(p.nombre, p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba), marcar(p.detalle), '', 'Precio', 'Detalle')).join('\n')}
+${DOMICILIO.precios.map((p) => fila(p.nombre, p.precio != null ? precioFinal(p.precio) : p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba), marcar(p.detalle), '', 'Precio', 'Detalle')).join('\n')}
 </tbody>
 <tbody>
 <tr><th scope="col">Comuna de cobertura inicial</th><th scope="col">Recargo por traslado</th><th scope="col">Días y horarios</th></tr>
@@ -49,7 +50,7 @@ ${DOMICILIO.comunas.map((c) => fila(c.nombre, c.recargo == null ? P(`POR CONFIRM
 </tbody>
 </table>
 </div>
-<p><strong>Vista previa:</strong> los precios mostrados son de prueba y no están vigentes. El valor definitivo deberá confirmarse antes de publicar.</p>`;
+<p><strong>Vista previa:</strong> los precios marcados «POR DEFINIR» aún no están fijados.</p>`;
 }
 
 export function crearPaginasDomicilio({ SITE, hero }) {
@@ -60,7 +61,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
   const OPS = '/operativos-empresas-instituciones/';
   const precioRef = (id) => {
     const p = precio(id);
-    return `<p><strong>${p.nombre}:</strong> ${p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
+    return `<p><strong>${p.nombre}:</strong> ${p.precio != null ? precioFinal(p.precio) : p.precioPrueba == null ? P('POR DEFINIR: precio') : precioPrueba(p.precioPrueba)} · ${A('#precios', 'Ver la tabla de precios y comunas')}.</p>`;
   };
   const horarios = `<p>La cobertura inicial comprende las comunas de ${listaComunas}, en la Región Metropolitana. ${P('POR CONFIRMAR: comunas definitivas')}.</p>
 <p>Horarios de atención a domicilio: ${P('POR CONFIRMAR: horarios de atención')}.</p>
@@ -207,7 +208,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
     const relacionados = DOM_LINKS.filter(([, p]) => p !== d.path).map(([t, p]) => `<li>${A(p, t)}</li>`).join('\n');
     const body = `<main class="domicilio" data-domicilio="${d.path}">
 ${cabecera}
-<div class="dom-borrador" role="note"><div class="container mx-auto px-4 md:px-8"><strong>Vista previa – no publicar:</strong> esta página contiene información por confirmar y precios de prueba.</div></div>
+<div class="dom-borrador" role="note"><div class="container mx-auto px-4 md:px-8"><strong>Vista previa – no publicar:</strong> esta página contiene información por confirmar.</div></div>
 ${secciones}
     <section id="preguntas-frecuentes" class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
