@@ -1,11 +1,10 @@
 // Páginas de atención a domicilio. Vista previa: no publicar mientras existan marcadores.
-import { DOMICILIO } from './domicilio-datos.mjs';
+import { DOMICILIO, PRECIO_MEDICO, RESERVA_ONLINE } from './domicilio-datos.mjs';
 
 export const DOM_LINKS = [
   ['Exámenes a Domicilio', '/examenes-a-domicilio/'],
   ['Radiografía a Domicilio', '/radiografia-a-domicilio/'],
   ['Ecografía a Domicilio', '/ecografia-a-domicilio/'],
-  ['Consulta Médica a Domicilio', '/medico-a-domicilio/'],
 ];
 export const PORTAL = 'https://ris.examenesdigitales.cl/portal';
 
@@ -16,7 +15,7 @@ const precioPrueba = (n) => `<span class="dom-precio"><strong>$${n.toLocaleStrin
 const comunas = DOMICILIO.comunas.map((c) => c.nombre);
 const listaComunas = comunas.length > 1 ? comunas.slice(0, -1).join(', ') + ' y ' + comunas[comunas.length - 1] : comunas.join('');
 const precio = (id) => {
-  const x = DOMICILIO.precios.find((p) => p.id === id);
+  const x = DOMICILIO.precios.concat([PRECIO_MEDICO]).find((p) => p.id === id);
   return x;
 };
 
@@ -24,7 +23,6 @@ export function catalogoDomicilio(SITE) {
   const servicios = [
     ['Radiografía a domicilio', '/radiografia-a-domicilio/'],
     ['Ecografía a domicilio', '/ecografia-a-domicilio/'],
-    ['Consulta médica a domicilio', '/medico-a-domicilio/'],
   ];
   return {
     '@type': 'OfferCatalog',
@@ -50,7 +48,7 @@ ${DOMICILIO.comunas.map((c) => fila(c.nombre, c.recargo == null ? P(`POR CONFIRM
 </tbody>
 </table>
 </div>
-<p><strong>Vista previa:</strong> los precios marcados «POR DEFINIR» aún no están fijados.</p>`;
+${DOMICILIO.precios.some((p) => p.precio == null && p.precioPrueba == null) ? '<p><strong>Vista previa:</strong> los precios marcados «POR DEFINIR» aún no están fijados.</p>' : ''}`;
 }
 
 export function crearPaginasDomicilio({ SITE, hero }) {
@@ -70,7 +68,7 @@ export function crearPaginasDomicilio({ SITE, hero }) {
 <li><h3>Escriba por WhatsApp</h3><p>Indíquenos el servicio que necesita y la comuna donde se realizará la atención.</p></li>
 <li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
 <li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
-</ol><p>${avisoOrden}</p><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p>`];
+</ol><p>${avisoOrden}</p><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. ${RESERVA_ONLINE ? 'También puede revisar el estado de la ' + A('#reserva-en-linea', 'reserva en línea') + '.' : ''}</p>`];
   const listaRx = 'tórax, extremidades, cadera y pelvis, columna, cavum y senos paranasales';
   const validar = `<mark class="dom-pendiente">Indicaciones por validar por Patricio</mark>`;
   const horarios = `<p>Atendemos en las comunas de ${listaComunas}, en la Región Metropolitana.</p>
@@ -84,23 +82,22 @@ export function crearPaginasDomicilio({ SITE, hero }) {
     {
       path: HUB, short: 'Exámenes a domicilio', service: 'Exámenes a domicilio',
       title: 'Exámenes a Domicilio en Santiago RM | Exámenes Digitales',
-      description: 'Radiografía, ecografía y consulta médica a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.',
+      description: 'Radiografía y ecografía a domicilio en la Región Metropolitana. Revise las comunas de atención y solicite su hora por WhatsApp.',
       h1: 'Exámenes a domicilio en la Región Metropolitana',
       msg: 'Buenos días. Quisiera consultar por exámenes a domicilio en la comuna de…',
-      lead: `Exámenes Digitales SpA realiza radiografías, ecografías y consultas médicas a domicilio en la Región Metropolitana, con cobertura inicial en ${listaComunas}. Es un servicio de imagenología y consulta médica para pacientes que necesitan o prefieren atenderse en su casa. Para solicitarlo, escríbanos por WhatsApp e indíquenos su comuna.`,
+      lead: `Exámenes Digitales SpA realiza radiografías y ecografías a domicilio en la Región Metropolitana, con cobertura inicial en ${listaComunas}. Es un servicio de imagenología para pacientes que necesitan o prefieren atenderse en su casa. Para solicitarlo, escríbanos por WhatsApp e indíquenos su comuna.`,
       sections: [
-        ['presentacion', 'Imagenología y consulta médica en su hogar', `<p>Exámenes Digitales SpA realiza radiografías, ecografías y consultas médicas a domicilio en la Región Metropolitana. Ofrecemos exámenes a domicilio en Lampa, exámenes a domicilio en Colina, exámenes a domicilio en Quilicura y exámenes a domicilio en Tiltil.</p><p>El servicio comienza en la segunda quincena de enero de 2027.</p>`],
+        ['presentacion', 'Radiografía y ecografía en su hogar', `<p>Exámenes Digitales SpA realiza radiografías y ecografías a domicilio en la Región Metropolitana. Ofrecemos exámenes a domicilio en Lampa, exámenes a domicilio en Colina, exámenes a domicilio en Quilicura y exámenes a domicilio en Tiltil.</p><p>El servicio comienza en la segunda quincena de enero de 2027.</p>`],
         ['servicios', 'Servicios a domicilio', `<div class="dom-grid">
 <a class="dom-card" href="${RX}"><h3>Radiografía a domicilio</h3><p>Radiografía digital en su casa con equipo portátil.</p><span>Ver radiografía a domicilio →</span></a>
 <a class="dom-card" href="${ECO}"><h3>Ecografía a domicilio</h3><p>Ecografía o ecotomografía para pacientes que se atienden en su casa.</p><span>Ver ecografía a domicilio →</span></a>
-<a class="dom-card" href="${MED}"><h3>Consulta médica a domicilio</h3><p>Consulta médica programada en el domicilio del paciente.</p><span>Ver consulta médica a domicilio →</span></a>
 </div>`],
         ['pacientes', '¿A quién está dirigido?', `<p>La atención a domicilio está dirigida a adultos mayores, pacientes con movilidad reducida y pacientes que prefieren atenderse en casa.</p>${minimos}`],
         ['como-solicitar', 'Cómo solicitar la atención', `<ol class="dom-steps">
 <li><h3>Escriba por WhatsApp</h3><p>Indíquenos el servicio que necesita y la comuna donde se realizará la atención.</p></li>
 <li><h3>Reciba la confirmación</h3><p>Le confirmaremos el valor y la preparación necesaria.</p></li>
 <li><h3>Reciba la visita</h3><p>El equipo acudirá al domicilio en la fecha y hora acordadas.</p></li>
-</ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. También puede revisar el estado de la ${A('#reserva-en-linea', 'reserva en línea')}.</p><p>${avisoOrden}</p>`],
+</ol><p>Puede solicitar la atención por WhatsApp al +56 9 9918 7629 o llamar al +56 9 3016 8791. ${RESERVA_ONLINE ? 'También puede revisar el estado de la ' + A('#reserva-en-linea', 'reserva en línea') + '.' : ''}</p><p>${avisoOrden}</p>`],
         ['precios', 'Precios', `<p>El paquete de radiografía y ecografía en una sola visita tiene un valor de ${precioFinal(precio('paquete').precio)}.</p>__TABLA__`],
         ['comunas', 'Comunas de atención, días y recargos', horarios],
         ['resultados', 'Entrega de imágenes e informes', `<p>${toma}</p><p>${informe}</p>${resultados}`],
@@ -192,14 +189,15 @@ export function crearPaginasDomicilio({ SITE, hero }) {
     },
   ];
 
-  return defs.map((d) => {
+  // La definición de consulta médica se conserva para el futuro, pero no se genera ni se publica.
+  return defs.filter((d) => d.path !== MED).map((d) => {
     const url = SITE + d.path;
     const wa = 'https://wa.me/56999187629?text=' + encodeURIComponent(d.msg);
     const waEsc = wa.replace(/&/g, '&amp;');
     const acciones = (final = false) => `<div class="dom-actions">
 <a class="dom-btn dom-btn-wa" href="${waEsc}" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>
 <a class="dom-btn ${final ? 'dom-btn-outline' : 'dom-btn-light'}" href="tel:+56930168791">Llamar al +56 9 3016 8791</a>
-<div class="dom-reserva-btn"><a class="dom-btn dom-btn-provisional" href="#reserva-en-linea">Reservar en línea</a><small>Provisional · Próximamente</small></div>
+${RESERVA_ONLINE ? '<div class="dom-reserva-btn"><a class="dom-btn dom-btn-provisional" href="#reserva-en-linea">Reservar en línea</a><small>Provisional · Próximamente</small></div>' : ''}
 </div>`;
     const crumbs = [['Inicio', '/'], ...(d.path === HUB ? [[d.short, null]] : [['Exámenes a domicilio', HUB], [d.short, null]])];
     let cabecera = hero({ badge: 'Atención a domicilio', h1: d.h1, lead: d.lead, breadcrumb: crumbs });
@@ -226,13 +224,13 @@ ${secciones}
         <div class="dom-faqs">${d.faqs.map(([q, a]) => `<article><h3>${q}</h3><p>${a}</p></article>`).join('\n')}</div>
       </div>
     </section>
-    <section id="reserva-en-linea" class="dom-section dom-gray">
+${RESERVA_ONLINE ? `    <section id="reserva-en-linea" class="dom-section dom-gray">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Reserva en línea</h2>
         <div class="dom-aviso"><p><strong>Provisional – Próximamente.</strong> La reserva en línea de atención a domicilio aún no está disponible. Este enlace se reemplazará cuando se habilite la reserva con pago.</p>
         <p>Mientras tanto, puede solicitar su atención mediante WhatsApp o por teléfono.</p></div>
       </div>
-    </section>
+    </section>` : ''}
     <section class="dom-section dom-white">
       <div class="container mx-auto px-4 md:px-8 dom-inner">
         <h2>Otros servicios y accesos</h2>

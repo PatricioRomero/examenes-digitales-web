@@ -10,6 +10,12 @@ const ECO = [
   'Pelviana transabdominal',
 ];
 
+// Cambiar a true y regenerar para volver a mostrar la reserva en línea provisional.
+export const RESERVA_ONLINE = false;
+
+// Datos conservados para una futura página de consulta médica; no se publican.
+export const PRECIO_MEDICO = { id: 'medico', nombre: 'Consulta médica programada', precioPrueba: null, detalle: '[POR CONFIRMAR: qué incluye la consulta médica]' };
+
 export const DOMICILIO = {
   actualizado: '31-12-2026',
   actualizadoISO: '2026-12-31',
@@ -23,7 +29,6 @@ export const DOMICILIO = {
   precios: [
     { id: 'radiografia', nombre: 'Radiografía con equipo portátil', precio: 90000, precioPrueba: null, detalle: RX.join(', ') },
     { id: 'ecografia', nombre: 'Ecografía', precio: 90000, precioPrueba: null, detalle: ECO.join('; ') + '. Todas al mismo precio por examen.' },
-    { id: 'medico', nombre: 'Consulta médica programada', precioPrueba: null, detalle: '[POR CONFIRMAR: qué incluye la consulta médica]' },
     { id: 'paquete', nombre: 'Paquete radiografía + ecografía', precio: 180000, precioPrueba: null, detalle: 'Radiografía y ecografía en una sola visita' },
   ],
   preparacionEco: [
